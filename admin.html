@@ -20,6 +20,7 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,600,0,0"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css" />
     <link href="./css/style.css" rel="stylesheet" />
     <title>Cozy Dish - Admin Panel</title>
   </head>
@@ -309,6 +310,32 @@
         </section>
         <!-- End Product Section -->
 
+        <!-- Detail -->
+        <div class="col-12 col-lg-8 offset-lg-2 my-5">
+          <div class="row">
+            <div class="col-12 col-md-6 border-end p-5 text-left">
+              <img
+                src="https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg"
+                width="350px"
+                alt="sofa"
+              />
+            </div>
+            <div class="col-12 col-md-6 p-5 text-left">
+              <div class="form-signin m-auto">
+                <h1 class="h3">Ikan Bakar Jimbaran</h1>
+                <h5>Makanan Laut</h5>
+                <h6>by admin</h6>
+                <br />
+                <h4>Price Rp 45.000</h4>
+                <p>
+                  Ikan laut segar dibakar dengan bumbu pedas manis khas Bali.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Detail -->
+
         <!-- New Product Section -->
         <section
           class="col-md-9 ms-sm-auto col-lg-10 px-md-4"
@@ -487,6 +514,56 @@
           </div>
         </section>
         <!-- End Category Section -->
+
+        <!-- Update Category -->
+        <section
+          class="col-md-9 ms-sm-auto col-lg-10 px-md-4"
+          id="new-product-section"
+        >
+          <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+          >
+            <h1 class="display-2">New Category / Update Category</h1>
+          </div>
+          <div class="row">
+            <div class="col-12 col-md-6">
+              <form id="product-form">
+                <div class="mb-3">
+                  <label for="product-name"
+                    >Name <span class="text-danger fw-bold">*</span></label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="product-name"
+                    placeholder="Enter product name"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <div class="row mt-5 mb-3">
+                  <div class="col-6">
+                    <a
+                      class="btn btn-lg btn-light rounded-pill w-100 p-2"
+                      href=""
+                      >Cancel</a
+                    >
+                  </div>
+                  <div class="col-6">
+                    <button
+                      class="btn btn-lg btn-primary rounded-pill w-100 p-2"
+                      type="submit"
+                      href=""
+                    >
+                      Submit
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+        <!-- End Update Category -->
 
         <!-- New User Section -->
         <section
