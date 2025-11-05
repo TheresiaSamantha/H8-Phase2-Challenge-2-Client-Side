@@ -8,6 +8,61 @@ import Navbar from "./components/Navbar";
 import Paging from "./components/Paging";
 
 function App() {
+  const cuisines = [
+    {
+      nameCuisine: "Tahu Isi",
+      description: "Tahu goreng berisi sayuran segar dan rempah pilihan.",
+      price: 12000,
+      imgUrl:
+        "https://img-global.cpcdn.com/recipes/43a80b6ba2efa0b6/640x640sq80/photo.webp",
+      categoryCuisines: "Pembuka",
+      email: "admin@mail.com",
+    },
+    {
+      nameCuisine: "Sate Ayam",
+      description: "Potongan daging ayam dibakar dengan bumbu kacang khas.",
+      price: 25000,
+      imgUrl: "https://assets.unileversolutions.com/v1/126151706.png",
+      categoryCuisines: "Hidangan Utama",
+      email: "admin@mail.com",
+    },
+    {
+      nameCuisine: "Nasi Goreng Spesial",
+      description: "Nasi goreng dengan telur, ayam, dan udang pilihan.",
+      price: 28000,
+      imgUrl:
+        "https://assets.unileversolutions.com/recipes-v3/258055-default.jpg?im=AspectCrop=(720,459);Resize=(720,459)",
+      categoryCuisines: "Hidangan Utama",
+      email: "admin@mail.com",
+    },
+    {
+      nameCuisine: "Kue Lapis",
+      description:
+        "Kue tradisional dengan lapisan warna-warni yang manis dan lembut.",
+      price: 10000,
+      imgUrl: "https://hypeabis.id/assets/content/202301081500550000004.jpg",
+      categoryCuisines: "Penutup",
+      email: "admin@mail.com",
+    },
+    {
+      nameCuisine: "Gado-Gado",
+      description: "Sayuran rebus dengan saus kacang gurih khas Indonesia.",
+      price: 22000,
+      imgUrl: "https://hypeabis.id/assets/content/202301081500550000004.jpg",
+      categoryCuisines: "Vegan",
+      email: "admin@mail.com",
+    },
+    {
+      nameCuisine: "Ikan Bakar Jimbaran",
+      description:
+        "Ikan laut segar dibakar dengan bumbu pedas manis khas Bali.",
+      price: 45000,
+      imgUrl:
+        "https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg",
+      categoryCuisines: "Makanan Laut",
+      email: "admin@mail.com",
+    },
+  ];
   return (
     <>
       <Preloader />
@@ -123,72 +178,46 @@ function App() {
             {/* End Filter dan sort Menu */}
             <div className="row">
               {/* List Menu */}
-              <div className="w3-col l6 w3-padding-large">
+              <div className="w3-col w3-padding-large">
                 <h1 className="w3-center">Our Menu</h1>
                 <br />
+                <div className="row">
+                  {cuisines.map((el) => {
+                    return (
+                      <>
+                        <div class="d-flex col-sm-6">
+                          <div class="card">
+                            <img
+                              class="card-img-top"
+                              src={el.imgUrl}
+                              alt="Card image cap"
+                            />
+                            <div class="card-body">
+                              <h5 class="card-title" key={el.nameCuisine}>
+                                {el.nameCuisine}
+                              </h5>
+                              <p class="card-text" key={el.description}>
+                                {el.description}
+                              </p>
+                              <a href="#" class="btn btn-primary">
+                                Detail
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                        {/* <h4 key={el.nameCuisine}>{el.nameCuisine}</h4>
+                        <p className="w3-text-grey" key={el.description}>
+                          {el.description}
+                        </p>
+                        <br /> */}
+                      </>
+                    );
+                  })}
+                </div>
 
-                <h4>Tahu Isi</h4>
-                <p className="w3-text-grey">
-                  Tahu goreng berisi sayuran segar dan rempah pilihan.
-                </p>
-                <br />
-                <h4>Sate Ayam</h4>
-                <p className="w3-text-grey">
-                  Potongan daging ayam dibakar dengan bumbu kacang khas.
-                </p>
-                <br />
-                <h4>Nasi Goreng Spesial</h4>
-                <p className="w3-text-grey">
-                  Nasi goreng dengan telur, ayam, dan udang pilihan.
-                </p>
-                <br />
-                <h4>Es Campur</h4>
-                <p className="w3-text-grey">
-                  Minuman manis berisi buah segar, cincau, dan sirup.
-                </p>
-                <br />
-                <h4>Kue Lapis</h4>
-                <p className="w3-text-grey">
-                  Kue tradisional dengan lapisan warna-warni yang manis dan
-                  lembut.
-                </p>
-                <br />
-                <h4>Tahu Isi</h4>
-                <p className="w3-text-grey">
-                  Tahu goreng berisi sayuran segar dan rempah pilihan.
-                </p>
-                <br />
-                <h4>Sate Ayam</h4>
-                <p className="w3-text-grey">
-                  Potongan daging ayam dibakar dengan bumbu kacang khas.
-                </p>
-                <br />
-                <h4>Nasi Goreng Spesial</h4>
-                <p className="w3-text-grey">
-                  Nasi goreng dengan telur, ayam, dan udang pilihan.
-                </p>
-                <br />
-                <h4>Es Campur</h4>
-                <p className="w3-text-grey">
-                  Minuman manis berisi buah segar, cincau, dan sirup.
-                </p>
-                <br />
-                <h4>Kue Lapis</h4>
-                <p className="w3-text-grey">
-                  Kue tradisional dengan lapisan warna-warni yang manis dan
-                  lembut.
-                </p>
                 {/* Paging*/}
                 <Paging />
                 {/* End Paging*/}
-              </div>
-              <div className="w3-col l6 w3-padding-large">
-                <img
-                  src="https://www.w3schools.com/w3images/tablesetting.jpg"
-                  className="w3-round w3-image w3-opacity-min"
-                  alt="Menu"
-                  style={{ width: "100%" }}
-                />
               </div>
             </div>
             {/* End List Menu */}
@@ -206,7 +235,7 @@ function App() {
               </div>
               <div className="col-12 col-md-6 p-5 text-left">
                 <div className="form-signin m-auto">
-                  <h1 className="h3">Ikan Bakar Jimbaran</h1>
+                  <h1 className="h3">{cuisines.name}</h1>
                   <h6>Makanan Laut</h6>
                   <br />
                   <h4>Price Rp 45.000</h4>
