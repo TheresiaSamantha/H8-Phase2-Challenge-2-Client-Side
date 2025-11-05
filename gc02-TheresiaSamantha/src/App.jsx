@@ -1,6 +1,5 @@
-// import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
+import { useEffect } from "react";
+import axios from "axios";
 import "./App.css";
 
 import Preloader from "./components/Preloader";
@@ -63,14 +62,29 @@ function App() {
       email: "admin@mail.com",
     },
   ];
+
+  async function fetchData() {
+    try {
+      // const searchText = "yo";
+      const response = await axios.get(`http://127.0.0.1:3000/pub/cuisines/`);
+      console.log(response.data.data, "<< r");
+    } catch (err) {
+      console.log(err, "<<< err");
+      // alert
+    }
+  }
+
+  useEffect(() => {
+    fetchData();
+  }, []);
   return (
     <>
       <Preloader />
       <Navbar />
-      {/* Home Public Section */}
-      <section className="container" id="home-section">
+
+      <section className="container" id="all-home-section">
         <div className="row">
-          {/* Home Public */}
+          {/* Home Public Section */}
           {/* Header */}
           <header
             className="w3-display-container w3-content w3-wide"
@@ -184,33 +198,22 @@ function App() {
                 <div className="row">
                   {cuisines.map((el) => {
                     return (
-                      <>
-                        <div class="d-flex col-sm-6">
-                          <div class="card">
-                            <img
-                              class="card-img-top"
-                              src={el.imgUrl}
-                              alt="Card image cap"
-                            />
-                            <div class="card-body">
-                              <h5 class="card-title" key={el.nameCuisine}>
-                                {el.nameCuisine}
-                              </h5>
-                              <p class="card-text" key={el.description}>
-                                {el.description}
-                              </p>
-                              <a href="#" class="btn btn-primary">
-                                Detail
-                              </a>
-                            </div>
+                      <div className="d-flex col-sm-6" key={el.nameCuisine}>
+                        <div className="card">
+                          <img
+                            className="card-img-top"
+                            src={el.imgUrl}
+                            alt="Card image cap"
+                          />
+                          <div className="card-body">
+                            <h5 className="card-title">{el.nameCuisine}</h5>
+                            <p className="card-text">{el.description}</p>
+                            <a href="#" className="btn btn-primary">
+                              Detail
+                            </a>
                           </div>
                         </div>
-                        {/* <h4 key={el.nameCuisine}>{el.nameCuisine}</h4>
-                        <p className="w3-text-grey" key={el.description}>
-                          {el.description}
-                        </p>
-                        <br /> */}
-                      </>
+                      </div>
                     );
                   })}
                 </div>
@@ -342,7 +345,7 @@ function App() {
           {/* End Home Public Section */}
 
           {/* Home Admin Side */}
-          <section className="container-fluid" id="home-section">
+          <section className="container-fluid" id="home-admin-section">
             <div className="row">
               {/* Sidebar */}
               <nav
@@ -400,6 +403,248 @@ function App() {
                 </div>
               </nav>
               {/* End Sidebar */}
+              {/* Product Section */}
+              <section
+                className="col-md-9 ms-sm-auto col-lg-10 px-md-4"
+                id="product-section"
+              >
+                <div className="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                  <h1 className="display-2">Products</h1>
+                  <button
+                    className="btn btn-primary rounded-pill"
+                    id="new-product"
+                  >
+                    <span className="icon material-symbols-outlined">add</span>
+                    New Product
+                  </button>
+                </div>
+                <div className="row">
+                  <div className="col-12 table-responsive">
+                    <table className="table align-middle">
+                      <thead>
+                        <tr>
+                          <th scope="col">#</th>
+                          <th scope="col">Name</th>
+                          <th scope="col" width="180px">
+                            Image
+                          </th>
+                          <th scope="col" width="250px">
+                            Description
+                          </th>
+                          <th scope="col">Categories</th>
+                          <th scope="col">Price</th>
+                          <th scope="col">Author</th>
+                          <th scope="col" width="50px" />
+                        </tr>
+                      </thead>
+                      <tbody id="table-product">
+                        <tr>
+                          <td scope="row">#1</td>
+                          <td className="fw-bold">Tahu Isi</td>
+                          <td>
+                            <img
+                              src="https://img-global.cpcdn.com/recipes/43a80b6ba2efa0b6/640x640sq80/photo.webp"
+                              className="img-fluid"
+                            />
+                          </td>
+                          <td>
+                            Tahu goreng berisi sayuran segar dan rempah pilihan.
+                          </td>
+                          <td>Pembuka</td>
+                          <td className="fw-bold">Rp12.000</td>
+                          <td>admin@mail.com</td>
+                          <td>
+                            <span className="d-flex">
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  delete
+                                </span>
+                              </a>
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  edit
+                                </span>
+                              </a>
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  image
+                                </span>
+                              </a>
+                            </span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td scope="row">#2</td>
+                          <td className="fw-bold">Sate Ayam</td>
+                          <td>
+                            <img
+                              src="https://assets.unileversolutions.com/v1/126151706.png"
+                              className="img-fluid"
+                            />
+                          </td>
+                          <td>
+                            Potongan daging ayam dibakar dengan bumbu kacang
+                            khas.
+                          </td>
+                          <td>Hidangan Utama</td>
+                          <td className="fw-bold">Rp25.000</td>
+                          <td>admin@mail.com</td>
+                          <td>
+                            <span className="d-flex">
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  delete
+                                </span>
+                              </a>
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  edit
+                                </span>
+                              </a>
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  image
+                                </span>
+                              </a>
+                            </span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td scope="row">#3</td>
+                          <td className="fw-bold">Nasi Goreng Spesial</td>
+                          <td>
+                            <img
+                              src="https://assets.unileversolutions.com/recipes-v3/258055-default.jpg?im=AspectCrop=(720,459);Resize=(720,459)"
+                              className="img-fluid"
+                            />
+                          </td>
+                          <td>
+                            Nasi goreng dengan telur, ayam, dan udang pilihan.
+                          </td>
+                          <td>Hidangan Utama</td>
+                          <td className="fw-bold">Rp28.000</td>
+                          <td>admin@mail.com</td>
+                          <td>
+                            <span className="d-flex">
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  delete
+                                </span>
+                              </a>
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  edit
+                                </span>
+                              </a>
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  image
+                                </span>
+                              </a>
+                            </span>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td scope="row">#4</td>
+                          <td className="fw-bold">Kue Lapis</td>
+                          <td>
+                            <img
+                              src="https://hypeabis.id/assets/content/202301081500550000004.jpg"
+                              className="img-fluid"
+                            />
+                          </td>
+                          <td>
+                            Kue tradisional dengan lapisan warna-warni yang
+                            manis dan lembut.
+                          </td>
+                          <td>Penutup</td>
+                          <td className="fw-bold">Rp10. 000</td>
+                          <td>admin@mail.com</td>
+                          <td>
+                            <span className="d-flex">
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  delete
+                                </span>
+                              </a>
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  edit
+                                </span>
+                              </a>
+                              <a href="" className="ms-3">
+                                <span className="icon material-symbols-outlined text-danger">
+                                  image
+                                </span>
+                              </a>
+                            </span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                {/* Paging*/}
+                <div>
+                  <ul className="pagination">
+                    <li className="page-item">
+                      <a className="page-link" href="#" aria-label="Previous">
+                        <span aria-hidden="true">«</span>
+                        <span className="sr-only">Previous</span>
+                      </a>
+                    </li>
+                    <li className="page-item">
+                      <a className="page-link" href="#">
+                        1
+                      </a>
+                    </li>
+                    <li className="page-item">
+                      <a className="page-link" href="#">
+                        2
+                      </a>
+                    </li>
+                    <li className="page-item">
+                      <a className="page-link" href="#">
+                        3
+                      </a>
+                    </li>
+                    <li className="page-item">
+                      <a className="page-link" href="#" aria-label="Next">
+                        <span aria-hidden="true">»</span>
+                        <span className="sr-only">Next</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                {/* End Paging*/}
+              </section>
+              {/* End Product Section */}
+              {/* Detail */}
+              <div className="col-12 col-lg-8 offset-lg-2 my-5">
+                <div className="row">
+                  <div className="col-12 col-md-6 border-end p-5 text-left">
+                    <img
+                      src="https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg"
+                      width="350px"
+                      alt="sofa"
+                    />
+                  </div>
+                  <div className="col-12 col-md-6 p-5 text-left">
+                    <div className="form-signin m-auto">
+                      <h1 className="h3">Ikan Bakar Jimbaran</h1>
+                      <h5>Makanan Laut</h5>
+                      <h6>by admin</h6>
+                      <br />
+                      <h4>Price Rp 45.000</h4>
+                      <p>
+                        Ikan laut segar dibakar dengan bumbu pedas manis khas
+                        Bali.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* End Detail */}
             </div>
           </section>
 
