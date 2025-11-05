@@ -6,6 +6,9 @@ import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
 import Paging from "./components/Paging";
 
+import PublikHome from "./pages/PublikHome.page";
+import PublikMenu from "./pages/PublikMenu.page";
+
 function App() {
   const cuisines = [
     {
@@ -81,176 +84,8 @@ function App() {
     <>
       <Preloader />
       <Navbar />
-
       <section className="container" id="all-home-section">
         <div className="row">
-          {/* Home Public Section */}
-          {/* Header */}
-          <header
-            className="w3-display-container w3-content w3-wide"
-            style={{ maxWidth: 1600, minWidth: 500 }}
-            id="home"
-          >
-            <img
-              src="https://www.w3schools.com/w3images/hamburger.jpg"
-              alt="Hamburger Catering"
-              width={1600}
-              height={800}
-            />
-            <div className="w3-display-bottomleft w3-padding-large w3-opacity">
-              <h1 className="w3-xxlarge">Cozy Dish</h1>
-            </div>
-          </header>
-          {/* End Header */}
-          {/* About us */}
-          <div className="col-12 col-lg-8 offset-lg-3 my-5">
-            <div className="row">
-              <div className="col-12 col-md-6 border-end p-5 text-left">
-                <img
-                  src="https://www.w3schools.com/w3images/tablesetting2.jpg"
-                  width="350px"
-                  alt="sofa"
-                />
-              </div>
-              <div className="col-12 col-md-6 p-5 text-left">
-                <div className="form-signin m-auto">
-                  <h1 className="h3 mb-3 display-1">About Cozy Dish</h1>
-                  <h6>Welcome to Cozy Dish — where comfort meets flavor.</h6>
-                  <p>
-                    Kami percaya bahwa makanan yang lezat bukan hanya soal rasa,
-                    tapi juga suasana. Di Cozy Dish, setiap hidangan kami dibuat
-                    dengan bahan-bahan segar, resep penuh cinta, dan sentuhan
-                    kehangatan rumah. Dari sajian klasik yang mengingatkan masa
-                    kecil hingga kreasi modern yang menggugah selera, kami ingin
-                    setiap kunjunganmu terasa seperti menikmati makan bersama
-                    keluarga dan teman terdekat. Jadi, duduk santai, nikmati
-                    aroma yang menenangkan, dan biarkan kami menyajikan
-                    pengalaman kuliner yang cozy, penuh cita rasa, dan tak
-                    terlupakan.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          {/* End About us */}
-          <hr />
-          {/* End Home Public */}
-
-          {/* Menu */}
-          <div className="col-12 col-lg-8 offset-lg-3 my-5">
-            {/* Search Menu */}
-            <div className="input-group mb-3">
-              <input
-                type="text"
-                className="form-control"
-                placeholder="Search"
-              />
-              <div className="input-group-append">
-                <button className="btn btn-outline-secondary" type="button">
-                  Search
-                </button>
-              </div>
-            </div>
-            {/* End Search Menu */}
-            {/* Filter dan sort Menu */}
-            <div className="form-check form-check-inline">
-              <input
-                className="form-check-input"
-                type="radio"
-                name="inlineRadioOptions"
-                id="inlineRadio1"
-                defaultValue="option1"
-              />
-              <label className="form-check-label" htmlFor="inlineRadio1">
-                filter
-              </label>
-            </div>
-            <div className="form-check form-check-inline">
-              <input
-                className="form-check-input"
-                type="radio"
-                name="inlineRadioOptions"
-                id="inlineRadio2"
-                defaultValue="option2"
-              />
-              <label className="form-check-label" htmlFor="inlineRadio2">
-                Sort Asc
-              </label>
-            </div>
-            <div className="form-check form-check-inline">
-              <input
-                className="form-check-input"
-                type="radio"
-                name="inlineRadioOptions"
-                id="inlineRadio2"
-                defaultValue="option2"
-              />
-              <label className="form-check-label" htmlFor="inlineRadio2">
-                Sort Desc
-              </label>
-            </div>
-            {/* End Filter dan sort Menu */}
-            <div className="row">
-              {/* List Menu */}
-              <div className="w3-col w3-padding-large">
-                <h1 className="w3-center">Our Menu</h1>
-                <br />
-                <div className="row">
-                  {cuisines.map((el) => {
-                    return (
-                      <div className="d-flex col-sm-6" key={el.nameCuisine}>
-                        <div className="card">
-                          <img
-                            className="card-img-top"
-                            src={el.imgUrl}
-                            alt="Card image cap"
-                          />
-                          <div className="card-body">
-                            <h5 className="card-title">{el.nameCuisine}</h5>
-                            <p className="card-text">{el.description}</p>
-                            <a href="#" className="btn btn-primary">
-                              Detail
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Paging*/}
-                <Paging />
-                {/* End Paging*/}
-              </div>
-            </div>
-            {/* End List Menu */}
-          </div>
-          {/* End menu */}
-          {/* Detail */}
-          <div className="col-12 col-lg-8 offset-lg-3 my-5">
-            <div className="row">
-              <div className="col-12 col-md-6 border-end p-5 text-left">
-                <img
-                  src="https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg"
-                  width="350px"
-                  alt="sofa"
-                />
-              </div>
-              <div className="col-12 col-md-6 p-5 text-left">
-                <div className="form-signin m-auto">
-                  <h1 className="h3">{cuisines.name}</h1>
-                  <h6>Makanan Laut</h6>
-                  <br />
-                  <h4>Price Rp 45.000</h4>
-                  <p>
-                    Ikan laut segar dibakar dengan bumbu pedas manis khas Bali.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          {/* End Detail */}
-          <hr />
           {/* Login Section */}
           <section className="container" id="login-section">
             <div className="row">
