@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import "./App.css";
 
 import Preloader from "./components/Preloader";
@@ -23,9 +22,18 @@ import AdminCategoryNew from "./pages/AdminCategoryNew.page";
 import AdminCategoryUpdate from "./pages/AdminCategoryUpdate.page";
 import Register from "./pages/Register.page";
 
-const phase2Api = axios.create({
-  baseURL: "http://127.0.0.1:3000",
-});
+// const phase2Api = axios.create({
+//   baseURL: "http://127.0.0.1:3000",
+// });
+
+function Layout() {
+  return (
+    <>
+      <Preloader />
+      <Navbar />
+    </>
+  );
+}
 
 function App() {
   //sample
@@ -101,20 +109,6 @@ function App() {
 
   const [cuisines, setCuisines] = useState(dataSample.data);
 
-  async function fetchData() {
-    try {
-      const response = await phase2Api.get(`/pub/cuisines/`);
-      console.log(response.data, "<< r");
-      setCuisines(response.data.data);
-    } catch (err) {
-      console.log(err, "<<< err");
-      // alert
-    }
-  }
-
-  useEffect(() => {
-    fetchData();
-  }, []);
   return (
     <>
       <Preloader />
@@ -124,7 +118,7 @@ function App() {
         <div className="row">
           {/* Home Public Section */}
           {/* <PublikHome /> */}
-          {/* <PublikMenu data={cuisines} /> */}
+          <PublikMenu />
           {/* <PublikDetail data={cuisines[0]} /> */}
 
           {/* End Home Public Section */}
@@ -134,7 +128,7 @@ function App() {
       <section className="container-fluid" id="home-section">
         <div className="row">
           <SideBar />
-          <AdminProduct data={cuisines} />
+          {/* <AdminProduct data={cuisines} /> */}
           {/* <AdminDetail data={cuisines[5]} /> */}
           {/* <AdminProductNew sample={category} /> */}
           {/* <AdminProductImg /> */}

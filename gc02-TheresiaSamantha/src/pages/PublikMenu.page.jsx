@@ -1,6 +1,25 @@
 import Paging from "../components/Paging";
+import { useEffect, useState } from "react";
 
-export default function PublikMenu({ data }) {
+import { phase2Api } from "../helpers/http-client";
+
+export default function PublikMenu() {
+  const [cuisines, setCuisines] = useState([]);
+  async function fetchData() {
+    try {
+      const response = await phase2Api.get(`/pub/cuisines/`);
+      console.log(response.data, "<< r");
+      setCuisines(response.data.data);
+    } catch (err) {
+      console.log(err, "<<< err");
+      // alert
+    }
+  }
+  console.log(cuisines, "<=== data diambil");
+
+  useEffect(() => {
+    fetchData();
+  }, [setCuisines]);
   return (
     <>
       {/* Menu */}
@@ -59,7 +78,7 @@ export default function PublikMenu({ data }) {
             <h1 className="w3-center">Our Menu</h1>
             <br />
             <div className="row">
-              {data.map((el) => {
+              {cuisines.map((el) => {
                 return (
                   <div className="d-flex col-sm-6" key={el.name}>
                     <div className="card">
