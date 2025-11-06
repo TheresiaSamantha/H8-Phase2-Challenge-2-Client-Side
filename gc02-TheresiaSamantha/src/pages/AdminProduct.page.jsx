@@ -1,3 +1,4 @@
+import ButtonTable from "../components/ButtonTable";
 export default function AdmineProduct({ data }) {
   return (
     <>
@@ -36,7 +37,7 @@ export default function AdmineProduct({ data }) {
                 {data.map((el, i) => {
                   return (
                     <tr key={el.nameCuisine}>
-                      <td scope="row">#{i}</td>
+                      <td scope="row">#{i + 1}</td>
                       <td className="fw-bold">{el.nameCuisine}</td>
                       <td>
                         <img src={el.imgUrl} className="img-fluid" />
@@ -46,23 +47,7 @@ export default function AdmineProduct({ data }) {
                       <td className="fw-bold">{el.price}</td>
                       <td>{el.email}</td>
                       <td>
-                        <span className="d-flex">
-                          <a href="" className="ms-3">
-                            <span className="icon material-symbols-outlined text-danger">
-                              delete
-                            </span>
-                          </a>
-                          <a href="" className="ms-3">
-                            <span className="icon material-symbols-outlined text-danger">
-                              edit
-                            </span>
-                          </a>
-                          <a href="" className="ms-3">
-                            <span className="icon material-symbols-outlined text-danger">
-                              image
-                            </span>
-                          </a>
-                        </span>
+                        <ButtonTable />
                       </td>
                     </tr>
                   );
