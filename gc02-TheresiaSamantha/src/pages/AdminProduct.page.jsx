@@ -6,16 +6,24 @@ import { phase2Api } from "../helpers/http-client";
 
 export default function AdmineProduct() {
   const [cuisines, setCuisines] = useState([]);
+  const [dataPagin, setDataPagin] = useState();
   async function fetchData() {
     try {
       const response = await phase2Api.get(`/pub/cuisines/`);
       console.log(response.data, "<< r");
       setCuisines(response.data.data);
+      setDataPagin(() => {
+        const data = response.data;
+        delete data.data;
+        return data;
+      });
     } catch (err) {
       console.log(err, "<<< err");
       // alert
     }
   }
+
+  // console.log(dataPagin, "<<< data paging");
 
   useEffect(() => {
     fetchData();
@@ -76,7 +84,7 @@ export default function AdmineProduct() {
             </table>
           </div>
         </div>
-        <Paging />
+        <Paging data={dataPagin} />
       </section>
       {/* End Product Section */}
     </>

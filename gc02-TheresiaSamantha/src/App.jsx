@@ -120,10 +120,7 @@ function App() {
           {/* Home Public Section */}
           <Route path="" element={<PublikHome />} />
           <Route path="pub/cuisines" element={<PublikMenu />} />
-          <Route
-            path="pub/cuisines/:id"
-            element={<PublikDetail data={cuisines[0]} />}
-          />
+          <Route path="pub/cuisines/:id" element={<PublikDetail />} />
           {/* End Home Public Section */}
           {/* Home Admin Side */}
           <Route path="cuisines" element={<AdminProduct />} />

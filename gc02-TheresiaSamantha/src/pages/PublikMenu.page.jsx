@@ -6,6 +6,7 @@ import { phase2Api } from "../helpers/http-client";
 export default function PublikMenu() {
   const [cuisines, setCuisines] = useState([]);
   const [category, setCategory] = useState([]);
+  const [dataPagin, setDataPagin] = useState();
 
   async function fetchData() {
     try {
@@ -14,15 +15,24 @@ export default function PublikMenu() {
       console.log(response.data, "<< r");
       setCuisines(response.data.data);
       setCategory(getCategory.data);
+      setDataPagin(() => {
+        const data = response.data;
+        delete data.data;
+        return data;
+      });
     } catch (err) {
       console.log(err, "<<< err");
       // alert
     }
   }
+  // console.log(dataPagin, "<<< Data Paging di menu publik");
 
   useEffect(() => {
     fetchData();
   }, [setCuisines]);
+
+  console.log(cuisines, "data ditampilkan");
+
   return (
     <>
       {/* Menu */}
@@ -115,7 +125,7 @@ export default function PublikMenu() {
             </div>
 
             {/* Paging*/}
-            <Paging />
+            <Paging data={dataPagin} />
             {/* End Paging*/}
           </div>
         </div>

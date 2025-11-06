@@ -1,4 +1,5 @@
-export default function Paging() {
+export default function Paging({ data }) {
+  console.log(data, "<<< data paging di paging");
   return (
     <>
       <div>
@@ -9,6 +10,7 @@ export default function Paging() {
               <span className="sr-only">Previous</span>
             </a>
           </li>
+
           <li className="page-item">
             <a className="page-link" href="#">
               1
