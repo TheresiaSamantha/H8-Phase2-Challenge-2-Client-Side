@@ -32,65 +32,66 @@ function App() {
   const dataSample = {
     data: [
       {
-        nameCuisine: "Tahu Isi",
+        name: "Tahu Isi",
         description: "Tahu goreng berisi sayuran segar dan rempah pilihan.",
         price: 12000,
         imgUrl:
           "https://img-global.cpcdn.com/recipes/43a80b6ba2efa0b6/640x640sq80/photo.webp",
-        categoryCuisines: "Pembuka",
+        category: "Pembuka",
         email: "admin@mail.com",
         authorName: "admin",
       },
       {
-        nameCuisine: "Sate Ayam",
+        name: "Sate Ayam",
         description: "Potongan daging ayam dibakar dengan bumbu kacang khas.",
         price: 25000,
         imgUrl: "https://assets.unileversolutions.com/v1/126151706.png",
-        categoryCuisines: "Hidangan Utama",
+        category: "Hidangan Utama",
         email: "admin@mail.com",
         authorName: "admin",
       },
       {
-        nameCuisine: "Nasi Goreng Spesial",
+        name: "Nasi Goreng Spesial",
         description: "Nasi goreng dengan telur, ayam, dan udang pilihan.",
         price: 28000,
         imgUrl:
           "https://assets.unileversolutions.com/recipes-v3/258055-default.jpg?im=AspectCrop=(720,459);Resize=(720,459)",
-        categoryCuisines: "Hidangan Utama",
+        category: "Hidangan Utama",
         email: "admin@mail.com",
         authorName: "admin",
       },
       {
-        nameCuisine: "Kue Lapis",
+        name: "Kue Lapis",
         description:
           "Kue tradisional dengan lapisan warna-warni yang manis dan lembut.",
         price: 10000,
         imgUrl: "https://hypeabis.id/assets/content/202301081500550000004.jpg",
-        categoryCuisines: "Penutup",
+        category: "Penutup",
         email: "admin@mail.com",
         authorName: "admin",
       },
       {
-        nameCuisine: "Gado-Gado",
+        name: "Gado-Gado",
         description: "Sayuran rebus dengan saus kacang gurih khas Indonesia.",
         price: 22000,
         imgUrl: "https://hypeabis.id/assets/content/202301081500550000004.jpg",
-        categoryCuisines: "Vegan",
+        category: "Vegan",
         email: "admin@mail.com",
         authorName: "admin",
       },
       {
-        nameCuisine: "Ikan Bakar Jimbaran",
+        name: "Ikan Bakar Jimbaran",
         description:
           "Ikan laut segar dibakar dengan bumbu pedas manis khas Bali.",
         price: 45000,
         imgUrl:
           "https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg",
-        categoryCuisines: "Makanan Laut",
+        category: "Makanan Laut",
         email: "admin@mail.com",
         authorName: "admin",
       },
     ],
+
     totalPages: 3,
     currentPage: 1,
     totalData: 21,
@@ -104,6 +105,7 @@ function App() {
     try {
       const response = await phase2Api.get(`/pub/cuisines/`);
       console.log(response.data, "<< r");
+      setCuisines(response.data.data);
     } catch (err) {
       console.log(err, "<<< err");
       // alert
@@ -112,7 +114,7 @@ function App() {
 
   useEffect(() => {
     fetchData();
-  }, [setCuisines]);
+  }, []);
   return (
     <>
       <Preloader />
@@ -133,13 +135,13 @@ function App() {
         <div className="row">
           <SideBar />
           <AdminProduct data={cuisines} />
-          <AdminDetail data={cuisines[5]} />
-          <AdminProductNew sample={category} />
-          <AdminProductImg />
-          <AdminCategory data={category} />
-          <AdminCategoryNew />
-          <AdminCategoryUpdate data={category[0]} />
-          <Register />
+          {/* <AdminDetail data={cuisines[5]} /> */}
+          {/* <AdminProductNew sample={category} /> */}
+          {/* <AdminProductImg /> */}
+          {/* <AdminCategory data={category} /> */}
+          {/* <AdminCategoryNew /> */}
+          {/* <AdminCategoryUpdate data={category[0]} /> */}
+          {/* <Register /> */}
         </div>
       </section>
       {/* End Home Admin Side */}

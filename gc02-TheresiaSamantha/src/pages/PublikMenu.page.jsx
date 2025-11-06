@@ -61,7 +61,7 @@ export default function PublikMenu({ data }) {
             <div className="row">
               {data.map((el) => {
                 return (
-                  <div className="d-flex col-sm-6" key={el.nameCuisine}>
+                  <div className="d-flex col-sm-6" key={el.name}>
                     <div className="card">
                       <img
                         className="card-img-top"
@@ -69,7 +69,7 @@ export default function PublikMenu({ data }) {
                         alt="Card image cap"
                       />
                       <div className="card-body">
-                        <h5 className="card-title">{el.nameCuisine}</h5>
+                        <h5 className="card-title">{el.name}</h5>
                         <p className="card-text">{el.description}</p>
                         <a href="#" className="btn btn-primary">
                           Detail

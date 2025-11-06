@@ -36,14 +36,14 @@ export default function AdmineProduct({ data }) {
               <tbody id="table-product">
                 {data.map((el, i) => {
                   return (
-                    <tr key={el.nameCuisine}>
+                    <tr key={el.name}>
                       <td scope="row">#{i + 1}</td>
-                      <td className="fw-bold">{el.nameCuisine}</td>
+                      <td className="fw-bold">{el.name}</td>
                       <td>
                         <img src={el.imgUrl} className="img-fluid" />
                       </td>
                       <td>{el.description}</td>
-                      <td>{el.categoryCuisines}</td>
+                      <td>{el.category}</td>
                       <td className="fw-bold">{el.price}</td>
                       <td>{el.email}</td>
                       <td>
