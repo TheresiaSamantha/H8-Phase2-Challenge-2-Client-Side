@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./App.css";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router";
 
 import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
@@ -22,15 +23,17 @@ import AdminCategoryNew from "./pages/AdminCategoryNew.page";
 import AdminCategoryUpdate from "./pages/AdminCategoryUpdate.page";
 import Register from "./pages/Register.page";
 
-// const phase2Api = axios.create({
-//   baseURL: "http://127.0.0.1:3000",
-// });
-
 function Layout() {
   return (
     <>
       <Preloader />
       <Navbar />
+      <section className="container-fluid" id="all-home-section">
+        <div className="row">
+          <SideBar />
+          <Outlet />
+        </div>
+      </section>
     </>
   );
 }
@@ -110,36 +113,40 @@ function App() {
   const [cuisines, setCuisines] = useState(dataSample.data);
 
   return (
-    <>
-      <Preloader />
-      <Navbar />
-      {/* <Login /> */}
-      <section className="container-fluid" id="all-home-section">
-        <div className="row">
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Layout />}>
           {/* Home Public Section */}
-          {/* <PublikHome /> */}
-          <PublikMenu />
-          {/* <PublikDetail data={cuisines[0]} /> */}
-
+          <Route path="" element={<PublikHome />} />
+          <Route path="pub/cuisines" element={<PublikMenu />} />
+          <Route
+            path="pub/cuisines/:id"
+            element={<PublikDetail data={cuisines[0]} />}
+          />
           {/* End Home Public Section */}
-        </div>
-      </section>
-      {/* Home Admin Side */}
-      <section className="container-fluid" id="home-section">
-        <div className="row">
-          <SideBar />
-          {/* <AdminProduct data={cuisines} /> */}
-          {/* <AdminDetail data={cuisines[5]} /> */}
-          {/* <AdminProductNew sample={category} /> */}
-          {/* <AdminProductImg /> */}
-          {/* <AdminCategory data={category} /> */}
-          {/* <AdminCategoryNew /> */}
-          {/* <AdminCategoryUpdate data={category[0]} /> */}
-          {/* <Register /> */}
-        </div>
-      </section>
-      {/* End Home Admin Side */}
-    </>
+          {/* Home Admin Side */}
+          <Route path="cuisines" element={<AdminProduct />} />
+          <Route
+            path="cuisines/:id"
+            element={<AdminDetail data={cuisines[5]} />}
+          />
+          <Route
+            path="addCuisines"
+            element={<AdminProductNew sample={category} />}
+          />
+          <Route path="imgCuisines" element={<AdminProductImg />} />
+          <Route path="category" element={<AdminCategory data={category} />} />
+          <Route path="newCategory" element={<AdminCategoryNew />} />
+          <Route
+            path="updateCategory"
+            element={<AdminCategoryUpdate data={category[0]} />}
+          />
+          <Route path="add-user" element={<Register />} />
+          {/* End Home Admin Side */}
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

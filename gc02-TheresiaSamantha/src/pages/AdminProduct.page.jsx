@@ -1,5 +1,25 @@
 import ButtonTable from "../components/ButtonTable";
-export default function AdmineProduct({ data }) {
+import Paging from "../components/Paging";
+import { useEffect, useState } from "react";
+
+import { phase2Api } from "../helpers/http-client";
+
+export default function AdmineProduct() {
+  const [cuisines, setCuisines] = useState([]);
+  async function fetchData() {
+    try {
+      const response = await phase2Api.get(`/pub/cuisines/`);
+      console.log(response.data, "<< r");
+      setCuisines(response.data.data);
+    } catch (err) {
+      console.log(err, "<<< err");
+      // alert
+    }
+  }
+
+  useEffect(() => {
+    fetchData();
+  }, [setCuisines]);
   return (
     <>
       {/* Product Section */}
@@ -34,7 +54,7 @@ export default function AdmineProduct({ data }) {
                 </tr>
               </thead>
               <tbody id="table-product">
-                {data.map((el, i) => {
+                {cuisines.map((el, i) => {
                   return (
                     <tr key={el.name}>
                       <td scope="row">#{i + 1}</td>
@@ -56,39 +76,7 @@ export default function AdmineProduct({ data }) {
             </table>
           </div>
         </div>
-        {/* Paging*/}
-        <div>
-          <ul className="pagination">
-            <li className="page-item">
-              <a className="page-link" href="#" aria-label="Previous">
-                <span aria-hidden="true">«</span>
-                <span className="sr-only">Previous</span>
-              </a>
-            </li>
-            <li className="page-item">
-              <a className="page-link" href="#">
-                1
-              </a>
-            </li>
-            <li className="page-item">
-              <a className="page-link" href="#">
-                2
-              </a>
-            </li>
-            <li className="page-item">
-              <a className="page-link" href="#">
-                3
-              </a>
-            </li>
-            <li className="page-item">
-              <a className="page-link" href="#" aria-label="Next">
-                <span aria-hidden="true">»</span>
-                <span className="sr-only">Next</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-        {/* End Paging*/}
+        <Paging />
       </section>
       {/* End Product Section */}
     </>

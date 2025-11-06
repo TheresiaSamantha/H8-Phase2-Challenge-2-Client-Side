@@ -5,17 +5,20 @@ import { phase2Api } from "../helpers/http-client";
 
 export default function PublikMenu() {
   const [cuisines, setCuisines] = useState([]);
+  const [category, setCategory] = useState([]);
+
   async function fetchData() {
     try {
       const response = await phase2Api.get(`/pub/cuisines/`);
+      const getCategory = await phase2Api.get(`/category/`);
       console.log(response.data, "<< r");
       setCuisines(response.data.data);
+      setCategory(getCategory.data);
     } catch (err) {
       console.log(err, "<<< err");
       // alert
     }
   }
-  console.log(cuisines, "<=== data diambil");
 
   useEffect(() => {
     fetchData();
@@ -24,54 +27,65 @@ export default function PublikMenu() {
     <>
       {/* Menu */}
       <div className="col-12 col-lg-8 offset-lg-3 my-5">
-        {/* Search Menu */}
-        <div className="input-group mb-3">
-          <input type="text" className="form-control" placeholder="Search" />
-          <div className="input-group-append">
-            <button className="btn btn-outline-secondary" type="button">
-              Search
-            </button>
+        {/* Head Menu */}
+        <form action="">
+          {/* Search Menu */}
+          <div className="input-group mb-3">
+            <input type="text" className="form-control" placeholder="Search" />
+            <div className="input-group-append">
+              <button className="btn btn-outline-secondary" type="button">
+                Search
+              </button>
+            </div>
           </div>
-        </div>
-        {/* End Search Menu */}
-        {/* Filter dan sort Menu */}
-        <div className="form-check form-check-inline">
-          <input
-            className="form-check-input"
-            type="radio"
-            name="inlineRadioOptions"
-            id="inlineRadio1"
-            defaultValue="option1"
-          />
-          <label className="form-check-label" htmlFor="inlineRadio1">
-            filter
-          </label>
-        </div>
-        <div className="form-check form-check-inline">
-          <input
-            className="form-check-input"
-            type="radio"
-            name="inlineRadioOptions"
-            id="inlineRadio2"
-            defaultValue="option2"
-          />
-          <label className="form-check-label" htmlFor="inlineRadio2">
-            Sort Asc
-          </label>
-        </div>
-        <div className="form-check form-check-inline">
-          <input
-            className="form-check-input"
-            type="radio"
-            name="inlineRadioOptions"
-            id="inlineRadio2"
-            defaultValue="option2"
-          />
-          <label className="form-check-label" htmlFor="inlineRadio2">
-            Sort Desc
-          </label>
-        </div>
-        {/* End Filter dan sort Menu */}
+          {/* End Search Menu */}
+          {/* Filter Menu */}
+          <select
+            className="form-select"
+            aria-label="Default select example"
+            defaultValue=""
+          >
+            <option value="" disabled hidden>
+              -- Pilih kategori untuk filter --
+            </option>
+            {category.map((el) => {
+              return (
+                <option value={el.id} key={el.id}>
+                  {el.name}
+                </option>
+              );
+            })}
+          </select>
+          {/* End Filter Menu */}
+          <br />
+          {/* Sort Menu */}
+          <div className="form-check form-check-inline">
+            <input
+              className="form-check-input"
+              type="radio"
+              name="inlineRadioOptions"
+              id="inlineRadio2"
+              defaultValue="option2"
+            />
+            <label className="form-check-label" htmlFor="inlineRadio2">
+              Sort Asc
+            </label>
+          </div>
+          <div className="form-check form-check-inline">
+            <input
+              className="form-check-input"
+              type="radio"
+              name="inlineRadioOptions"
+              id="inlineRadio2"
+              defaultValue="option2"
+            />
+            <label className="form-check-label" htmlFor="inlineRadio2">
+              Sort Desc
+            </label>
+          </div>
+          {/* End Sort Menu */}
+        </form>
+        {/* End Head Menu */}
         <div className="row">
           {/* List Menu */}
           <div className="w3-col w3-padding-large">

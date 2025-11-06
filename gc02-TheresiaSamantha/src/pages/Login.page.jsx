@@ -1,6 +1,8 @@
+import Navbar from "../components/Navbar";
 export default function Login() {
   return (
     <>
+      <Navbar />
       {/* Login Section */}
       <section className="container" id="login-section">
         <div className="row">
