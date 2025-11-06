@@ -1,3 +1,5 @@
+import Paging from "../components/Paging";
+
 export default function PublikMenu({ data }) {
   return (
     <>

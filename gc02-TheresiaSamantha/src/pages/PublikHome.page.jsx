@@ -14,7 +14,7 @@ export default function PublikHome() {
           width={1600}
           height={800}
         />
-        <div className="w3-display-bottomleft w3-padding-large w3-opacity">
+        <div className="w3-display-bottomright w3-padding-large w3-opacity">
           <h1 className="w3-xxlarge">Cozy Dish</h1>
         </div>
       </header>

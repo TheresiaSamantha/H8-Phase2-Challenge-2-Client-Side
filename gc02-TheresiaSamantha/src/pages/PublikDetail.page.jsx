@@ -1,4 +1,4 @@
-export default function PublikDetail({ cuisines }) {
+export default function PublikDetail({ data }) {
   return (
     <>
       {/* Detail */}
@@ -13,7 +13,7 @@ export default function PublikDetail({ cuisines }) {
           </div>
           <div className="col-12 col-md-6 p-5 text-left">
             <div className="form-signin m-auto">
-              <h1 className="h3">{cuisines.name}</h1>
+              <h1 className="h3">{data.nameCuisine}</h1>
               <h6>Makanan Laut</h6>
               <br />
               <h4>Price Rp 45.000</h4>
