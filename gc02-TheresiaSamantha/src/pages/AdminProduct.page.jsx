@@ -2,27 +2,14 @@ import ButtonTable from "../components/ButtonTable";
 import Paging from "../components/Paging";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import Alert from "../helpers/Alert";
 
 import { phase2Api } from "../helpers/http-client";
 
 export default function AdmineProduct() {
   const [cuisines, setCuisines] = useState([]);
   const [dataPagin, setDataPagin] = useState();
-  const fetchData = async function () {
-    try {
-      const response = await phase2Api.get(`/pub/cuisines/`);
-      console.log(response.data, "<< r");
-      setCuisines(response.data.data);
-      setDataPagin(() => {
-        const data = response.data;
-        delete data.data;
-        return data;
-      });
-    } catch (err) {
-      console.log(err, "<<< err");
-      // alert
-    }
-  };
+  // const [author, setAuthor] = useState();
 
   const handleOnDelete = async (dataId) => {
     await phase2Api.delete("/cuisines/" + dataId);
@@ -30,8 +17,30 @@ export default function AdmineProduct() {
   };
 
   useEffect(() => {
+    const fetchData = async function () {
+      try {
+        const response = await phase2Api.get(`/cuisines/`, {
+          headers: {
+            Authorizationt: `Bearer ${localStorage.getItem("access_token")}`,
+          },
+        });
+        console.log(response, "<< r");
+        setCuisines(response.data.data);
+        setDataPagin(() => {
+          const data = response.data;
+          delete data.data;
+          return data;
+        });
+      } catch (err) {
+        console.log(err, "<<< err");
+        Alert(err.response.data.message);
+        // alert
+      }
+    };
+    console.log(cuisines[0], "<== Data diluar");
+
     fetchData();
-  }, [setCuisines]);
+  }, [cuisines, setCuisines]);
   return (
     <>
       {/* Product Section */}

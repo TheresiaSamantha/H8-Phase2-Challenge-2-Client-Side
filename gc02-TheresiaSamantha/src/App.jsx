@@ -1,6 +1,6 @@
 // import { useState } from "react";
 import "./App.css";
-import { BrowserRouter, Routes, Route, Outlet } from "react-router";
+import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router";
 
 import Preloader from "./components/Preloader";
 import Navbar from "./components/Navbar";
@@ -22,7 +22,26 @@ import AdminCategory from "./pages/AdminCategory.page";
 import AdminCategoryNew from "./pages/AdminCategoryNew.page";
 import Register from "./pages/Register.page";
 
+function LayoutBefore() {
+  return (
+    <>
+      <Preloader />
+      <Navbar />
+      <section className="container-fluid" id="all-home-section">
+        <div className="row">
+          <SideBar />
+          <Outlet />
+        </div>
+      </section>
+    </>
+  );
+}
 function Layout() {
+  const access_token = localStorage.getItem("access_token");
+
+  if (!access_token) {
+    return <Navigate to="/login" />;
+  }
   return (
     <>
       <Preloader />
@@ -114,13 +133,15 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Layout />}>
+        <Route path="login" element={<Login />} />
+        <Route path="/" element={<LayoutBefore />}>
           {/* Home Public Section */}
           <Route path="" element={<PublikHome />} />
           <Route path="pub/cuisines" element={<PublikMenu />} />
           <Route path="pub/cuisines/:id" element={<PublikDetail />} />
           {/* End Home Public Section */}
+        </Route>
+        <Route path="/" element={<Layout />}>
           {/* Home Admin Side */}
           <Route path="cuisines" element={<AdminProduct />} />
           <Route path="cuisines/:id" element={<AdminDetail />} />

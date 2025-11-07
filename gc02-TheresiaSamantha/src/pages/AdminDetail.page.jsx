@@ -1,11 +1,14 @@
 import { useParams } from "react-router";
 import { phase2Api } from "../helpers/http-client";
 import { useEffect, useState } from "react";
+import Alert from "../helpers/Alert";
+import { useNavigate } from "react-router";
 
 export default function AdminDetail() {
   const { id } = useParams();
   let [cuisines, setCuisines] = useState();
   const [category, setCategory] = useState();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchById = async () => {
@@ -21,10 +24,14 @@ export default function AdminDetail() {
         setCategory(test.name);
       } catch (err) {
         console.log("🚀 ~ fetchMovieById ~ err:", err);
+        Alert(err.response.data.message);
+        if (err.response.data.message === "Invalid token") {
+          navigate("/login");
+        }
       }
     };
     fetchById();
-  }, [id]);
+  }, [id, navigate]);
   console.log(cuisines, "<== Dari luar");
   if (!cuisines) {
     return <div>Loading...</div>;
