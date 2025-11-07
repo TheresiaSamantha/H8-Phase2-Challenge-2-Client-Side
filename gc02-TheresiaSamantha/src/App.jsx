@@ -124,10 +124,7 @@ function App() {
           {/* End Home Public Section */}
           {/* Home Admin Side */}
           <Route path="cuisines" element={<AdminProduct />} />
-          <Route
-            path="cuisines/:id"
-            element={<AdminDetail data={cuisines[5]} />}
-          />
+          <Route path="cuisines/:id" element={<AdminDetail />} />
           <Route
             path="addCuisines"
             element={<AdminProductNew sample={category} />}

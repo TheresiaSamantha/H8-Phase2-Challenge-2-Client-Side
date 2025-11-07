@@ -1,5 +1,6 @@
 import Paging from "../components/Paging";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 import { phase2Api } from "../helpers/http-client";
 
@@ -105,18 +106,22 @@ export default function PublikMenu() {
               {cuisines.map((el) => {
                 return (
                   <div className="d-flex col-sm-6" key={el.name}>
-                    <div className="card">
+                    <div className="card" style={{ width: "30rem" }}>
                       <img
                         className="card-img-top"
                         src={el.imgUrl}
                         alt="Card image cap"
+                        style={{
+                          height: "12rem",
+                          objectFit: "cover",
+                        }}
                       />
                       <div className="card-body">
                         <h5 className="card-title">{el.name}</h5>
                         <p className="card-text">{el.description}</p>
-                        <a href="#" className="btn btn-primary">
+                        <Link to={`${el.id}`} className="btn btn-primary">
                           Detail
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </div>

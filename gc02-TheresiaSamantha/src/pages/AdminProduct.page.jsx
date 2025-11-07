@@ -1,13 +1,14 @@
 import ButtonTable from "../components/ButtonTable";
 import Paging from "../components/Paging";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 import { phase2Api } from "../helpers/http-client";
 
 export default function AdmineProduct() {
   const [cuisines, setCuisines] = useState([]);
   const [dataPagin, setDataPagin] = useState();
-  async function fetchData() {
+  const fetchData = async function () {
     try {
       const response = await phase2Api.get(`/pub/cuisines/`);
       console.log(response.data, "<< r");
@@ -21,9 +22,12 @@ export default function AdmineProduct() {
       console.log(err, "<<< err");
       // alert
     }
-  }
+  };
 
-  // console.log(dataPagin, "<<< data paging");
+  const handleOnDeleteMovie = async (dataId) => {
+    await phase2Api.delete("/cuisines/" + dataId);
+    setCuisines(cuisines.filter((el) => el.id !== dataId));
+  };
 
   useEffect(() => {
     fetchData();
@@ -75,7 +79,33 @@ export default function AdmineProduct() {
                       <td className="fw-bold">{el.price}</td>
                       <td>{el.email}</td>
                       <td>
-                        <ButtonTable />
+                        <span className="d-flex">
+                          <a
+                            onClick={function () {
+                              handleOnDeleteMovie(el.id);
+                            }}
+                            className="ms-3"
+                          >
+                            <span className="icon material-symbols-outlined text-danger">
+                              delete
+                            </span>
+                          </a>
+                          <a className="ms-3">
+                            <span
+                              onClick={() => {
+                                console.log(el.id, "di button");
+                              }}
+                              className="material-symbols-outlined text-danger"
+                            >
+                              edit
+                            </span>
+                          </a>
+                          <Link to={`${el.id}`} className="ms-3">
+                            <span className="icon material-symbols-outlined text-danger">
+                              image
+                            </span>
+                          </Link>
+                        </span>
                       </td>
                     </tr>
                   );
