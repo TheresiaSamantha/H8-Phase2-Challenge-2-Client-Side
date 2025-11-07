@@ -43,7 +43,6 @@ export default function AdminCategory() {
                 <tr>
                   <th scope="col">#</th>
                   <th scope="col">Name</th>
-                  <th scope="col" width="50px" />
                 </tr>
               </thead>
               <tbody id="table-category">
@@ -52,15 +51,6 @@ export default function AdminCategory() {
                     <tr key={el.name + i}>
                       <td scope="row">{i + 1}</td>
                       <td className="fw-bold">{el.name}</td>
-                      <td>
-                        <span className="d-flex">
-                          <Link to={`/updateCategory/${i}`} className="ms-3">
-                            <span className="material-symbols-outlined text-danger">
-                              edit
-                            </span>
-                          </Link>
-                        </span>
-                      </td>
                     </tr>
                   );
                 })}

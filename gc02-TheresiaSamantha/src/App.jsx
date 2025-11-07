@@ -20,7 +20,6 @@ import AdminDetail from "./pages/AdminDetail.page";
 import AdminProductImg from "./pages/AdminProductImg.page";
 import AdminCategory from "./pages/AdminCategory.page";
 import AdminCategoryNew from "./pages/AdminCategoryNew.page";
-import AdminCategoryUpdate from "./pages/AdminCategoryUpdate.page";
 import Register from "./pages/Register.page";
 
 function Layout() {
@@ -108,7 +107,7 @@ function App() {
   //   totalData: 21,
   //   dataPerPage: 10,
   // };
-  const category = ["Pembuka", "Hidangan Utama", "Penutup", "Minuman"];
+  // const category = ["Pembuka", "Hidangan Utama", "Penutup", "Minuman"];
 
   // const [cuisines, setCuisines] = useState(dataSample.data);
 
@@ -125,14 +124,10 @@ function App() {
           {/* Home Admin Side */}
           <Route path="cuisines" element={<AdminProduct />} />
           <Route path="cuisines/:id" element={<AdminDetail />} />
-          <Route
-            path="addCuisines"
-            element={<AdminProductNew sample={category} />}
-          />
+          <Route path="addCuisines" element={<AdminProductNew />} />
           <Route path="imgCuisines" element={<AdminProductImg />} />
-          <Route path="category" element={<AdminCategory data={category} />} />
+          <Route path="category" element={<AdminCategory />} />
           <Route path="newCategory" element={<AdminCategoryNew />} />
-          <Route path="updateCategory/:id" element={<AdminCategoryUpdate />} />
           <Route path="add-user" element={<Register />} />
           {/* End Home Admin Side */}
         </Route>

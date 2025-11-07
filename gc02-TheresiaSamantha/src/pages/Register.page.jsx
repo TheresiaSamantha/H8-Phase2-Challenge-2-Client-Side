@@ -1,4 +1,32 @@
+import { useState } from "react";
+import { phase2Api } from "../helpers/http-client";
+import { useNavigate } from "react-router";
+
 export default function Register() {
+  const navigate = useNavigate();
+  const [userName, setUserName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [address, setAddress] = useState("");
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    try {
+      await phase2Api.post("add-user", {
+        userName,
+        email,
+        password,
+        phoneNumber,
+        address,
+      });
+
+      navigate("/login");
+    } catch (error) {
+      console.log("🚀 ~ handleRegister ~ error:", error);
+    }
+  };
+
   return (
     <>
       {/* New User Section */}
@@ -9,7 +37,7 @@ export default function Register() {
         <div className="row">
           <div className="col-12 col-md-6">
             <div className="pt-3 pb-2 mb-3 border-bottom">
-              <form id="register-form">
+              <form onSubmit={handleRegister}>
                 <h1 className="h3 mb-3 display-1">Register User</h1>
                 <div className="mb-3">
                   <div className="d-flex justify-content-between">
@@ -22,6 +50,8 @@ export default function Register() {
                     id="register-username"
                     placeholder="Enter username ..."
                     autoComplete="off"
+                    value={userName}
+                    onChange={(e) => setUserName(e.target.value)}
                     // required=""
                   />
                 </div>
@@ -36,6 +66,8 @@ export default function Register() {
                     id="register-email"
                     placeholder="Enter email address ..."
                     autoComplete="off"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     // required=""
                   />
                 </div>
@@ -50,6 +82,8 @@ export default function Register() {
                     id="register-password"
                     placeholder="Enter password ..."
                     autoComplete="off"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                     // required=""
                   />
                 </div>
@@ -61,6 +95,8 @@ export default function Register() {
                     id="register-phone"
                     placeholder="Enter phone number (optional) ..."
                     autoComplete="off"
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value)}
                   />
                 </div>
                 <div className="mb-3">
@@ -71,7 +107,8 @@ export default function Register() {
                     rows={3}
                     placeholder="Enter address (optional) ..."
                     autoComplete="off"
-                    // defaultValue={""}
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
                   />
                 </div>
                 <button
