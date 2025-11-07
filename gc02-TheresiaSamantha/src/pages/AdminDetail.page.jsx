@@ -14,7 +14,11 @@ export default function AdminDetail() {
     const fetchById = async () => {
       try {
         const { data } = await phase2Api.get(`/cuisines/${id}`);
-        const dataCat = await phase2Api.get(`/category`);
+        const dataCat = await phase2Api.get(`/category`, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+          },
+        });
         let test = dataCat.data.find((el) => {
           return (el.id = id);
         });

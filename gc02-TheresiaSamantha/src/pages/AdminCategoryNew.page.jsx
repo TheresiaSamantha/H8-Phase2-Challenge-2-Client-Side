@@ -2,6 +2,7 @@ import { useState } from "react";
 import { phase2Api } from "../helpers/http-client";
 // import PropTypes from "prop-types";
 import { useNavigate } from "react-router";
+import Alert from "../helpers/Alert";
 
 export default function AdminCategoryNew() {
   const navigate = useNavigate();
@@ -19,6 +20,7 @@ export default function AdminCategoryNew() {
       navigate("/category");
     } catch (error) {
       console.log("🚀 ~ handleOnCreate ~ error:", error);
+      Alert(error.response.data.message);
     }
   };
   return (

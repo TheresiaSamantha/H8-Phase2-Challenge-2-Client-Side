@@ -7,7 +7,11 @@ export default function AdminCategory() {
   const [category, setCategory] = useState([]);
   const fetchData = async function () {
     try {
-      const response = await phase2Api.get(`/category/`);
+      const response = await phase2Api.get(`/category/`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
       setCategory(response.data);
     } catch (err) {
       console.log(err, "<<< err");

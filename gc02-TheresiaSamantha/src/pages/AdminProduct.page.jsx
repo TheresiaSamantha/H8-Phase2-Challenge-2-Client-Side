@@ -5,10 +5,11 @@ import { Link } from "react-router";
 import Alert from "../helpers/Alert";
 
 import { phase2Api } from "../helpers/http-client";
+import Preloader from "../components/Preloader";
 
 export default function AdmineProduct() {
   const [cuisines, setCuisines] = useState([]);
-  const [dataPagin, setDataPagin] = useState();
+  // const [dataPagin, setDataPagin] = useState();
   // const [author, setAuthor] = useState();
 
   const handleOnDelete = async (dataId) => {
@@ -21,16 +22,16 @@ export default function AdmineProduct() {
       try {
         const response = await phase2Api.get(`/cuisines/`, {
           headers: {
-            Authorizationt: `Bearer ${localStorage.getItem("access_token")}`,
+            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
           },
         });
         console.log(response, "<< r");
-        setCuisines(response.data.data);
-        setDataPagin(() => {
-          const data = response.data;
-          delete data.data;
-          return data;
-        });
+        setCuisines(response.data);
+        // setDataPagin(() => {
+        //   const data = response.data;
+        //   delete data.data;
+        //   return data;
+        // });
       } catch (err) {
         console.log(err, "<<< err");
         Alert(err.response.data.message);
@@ -41,6 +42,9 @@ export default function AdmineProduct() {
 
     fetchData();
   }, [cuisines, setCuisines]);
+  if (!cuisines) {
+    return <Preloader />;
+  }
   return (
     <>
       {/* Product Section */}
@@ -131,7 +135,7 @@ export default function AdmineProduct() {
             </table>
           </div>
         </div>
-        <Paging data={dataPagin} />
+        <Paging />
       </section>
       {/* End Product Section */}
     </>
