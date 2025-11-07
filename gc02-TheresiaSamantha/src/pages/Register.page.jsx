@@ -25,8 +25,9 @@ export default function Register() {
 
       navigate("/login");
     } catch (error) {
-      const dataErr = error.response.data.message;
+      let dataErr = error.response.data.message;
       console.log("🚀 ~ handleRegister ~ error:", dataErr);
+      dataErr = dataErr.find((el) => el);
       // <Alert />;
       Alert(dataErr);
     }

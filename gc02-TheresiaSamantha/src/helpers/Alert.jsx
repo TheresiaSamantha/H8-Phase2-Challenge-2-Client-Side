@@ -5,6 +5,6 @@ export default function Alert(data) {
   Swal.fire({
     icon: "error",
     title: "Oops...",
-    text: data.find((el) => el),
+    text: data,
   });
 }

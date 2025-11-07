@@ -1,5 +1,36 @@
 import Navbar from "../components/Navbar";
+import { phase2Api } from "../helpers/http-client";
+import { Navigate, useNavigate } from "react-router";
+import { useState } from "react";
+
+import Alert from "../helpers/Alert";
+
 export default function Login() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("budi.santoso@example.com");
+  const [password, setPassword] = useState("budi123");
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await phase2Api.post("login", {
+        email,
+        password,
+      });
+      localStorage.setItem("access_token", response.data.access_token);
+      navigate("/cuisines");
+    } catch (error) {
+      const dataErr = error.response.data.message;
+      console.log("🚀 ~ handleLogin ~ error:", dataErr);
+      // <Alert />;
+      Alert(dataErr);
+    }
+  };
+
+  if (localStorage.getItem("access_token")) {
+    return <Navigate to="/cuisines" />;
+  }
+
   return (
     <>
       <Navbar />
@@ -24,7 +55,7 @@ export default function Login() {
               </div>
               <div className="col-12 col-md-6 p-5 text-left">
                 <div className="form-signin m-auto">
-                  <form id="login-form">
+                  <form onSubmit={handleLogin}>
                     <h1 className="h3 mb-3 display-1">
                       Log in to your account
                     </h1>
@@ -45,7 +76,8 @@ export default function Login() {
                         id="login-email"
                         placeholder="Enter email address ..."
                         autoComplete="off"
-                        required=""
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                       />
                     </div>
                     <div className="mb-4">
@@ -61,24 +93,9 @@ export default function Login() {
                         id="login-password"
                         placeholder="Enter your password ..."
                         autoComplete="off"
-                        required=""
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
                       />
-                    </div>
-                    <div className="checkbox mb-3">
-                      <div className="form-check">
-                        <input
-                          className="form-check-input"
-                          type="checkbox"
-                          defaultValue=""
-                          id="login-remember"
-                        />
-                        <label
-                          className="form-check-label"
-                          htmlFor="login-remember"
-                        >
-                          Remember me
-                        </label>
-                      </div>
                     </div>
                     <button
                       className="btn btn-lg btn-primary rounded-pill w-100 p-2"
