@@ -24,7 +24,7 @@ export default function AdmineProduct() {
     }
   };
 
-  const handleOnDeleteMovie = async (dataId) => {
+  const handleOnDelete = async (dataId) => {
     await phase2Api.delete("/cuisines/" + dataId);
     setCuisines(cuisines.filter((el) => el.id !== dataId));
   };
@@ -41,10 +41,12 @@ export default function AdmineProduct() {
       >
         <div className="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
           <h1 className="display-2">Products</h1>
-          <button className="btn btn-primary rounded-pill" id="new-product">
-            <span className="icon material-symbols-outlined">add</span>
-            New Product
-          </button>
+          <Link to={`/addCuisines`}>
+            <button className="btn btn-primary rounded-pill" id="new-product">
+              <span className="icon material-symbols-outlined">add</span>
+              New Product
+            </button>
+          </Link>
         </div>
         <div className="row">
           <div className="col-12 table-responsive">
@@ -70,9 +72,15 @@ export default function AdmineProduct() {
                   return (
                     <tr key={el.name}>
                       <td scope="row">#{i + 1}</td>
-                      <td className="fw-bold">{el.name}</td>
+
+                      <td className="fw-bold">
+                        <Link to={`${el.id}`}>{el.name}</Link>
+                      </td>
+
                       <td>
-                        <img src={el.imgUrl} className="img-fluid" />
+                        <Link to={`${el.id}`}>
+                          <img src={el.imgUrl} className="img-fluid" />
+                        </Link>
                       </td>
                       <td>{el.description}</td>
                       <td>{el.category}</td>
@@ -82,7 +90,7 @@ export default function AdmineProduct() {
                         <span className="d-flex">
                           <a
                             onClick={function () {
-                              handleOnDeleteMovie(el.id);
+                              handleOnDelete(el.id);
                             }}
                             className="ms-3"
                           >

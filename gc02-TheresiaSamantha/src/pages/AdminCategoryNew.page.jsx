@@ -1,4 +1,26 @@
+import { useState } from "react";
+import { phase2Api } from "../helpers/http-client";
+// import PropTypes from "prop-types";
+import { useNavigate } from "react-router";
+
 export default function AdminCategoryNew() {
+  const navigate = useNavigate();
+  const [name, setName] = useState("");
+
+  const handleOnCreate = async (e) => {
+    e.preventDefault();
+
+    try {
+      // POST /movies
+      await phase2Api.post("category", {
+        name,
+      });
+
+      navigate("/category");
+    } catch (error) {
+      console.log("🚀 ~ handleOnCreate ~ error:", error);
+    }
+  };
   return (
     <>
       {/* Update Category */}
@@ -11,7 +33,7 @@ export default function AdminCategoryNew() {
         </div>
         <div className="row">
           <div className="col-12 col-md-6">
-            <form>
+            <form onSubmit={handleOnCreate}>
               <div className="mb-3">
                 <label htmlFor="product-name">
                   Name <span className="text-danger fw-bold">*</span>
@@ -19,9 +41,9 @@ export default function AdminCategoryNew() {
                 <input
                   type="text"
                   className="form-control"
-                  id="category-name"
                   placeholder="Enter product name"
-                  autoComplete="off"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   // required=""
                 />
               </div>
@@ -29,7 +51,7 @@ export default function AdminCategoryNew() {
                 <div className="col-6">
                   <a
                     className="btn btn-lg btn-light rounded-pill w-100 p-2"
-                    // href=""
+                    onClick={() => navigate("/category")}
                   >
                     Cancel
                   </a>

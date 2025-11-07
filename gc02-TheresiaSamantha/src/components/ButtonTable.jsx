@@ -2,6 +2,7 @@ import { Link } from "react-router";
 // import { phase2Api } from "../helpers/http-client";
 // import { useEffect, useState } from "react";
 
+// Masih banyak perbaikan
 export default function ButtonTable({ data, fungsi }) {
   // const [dataList, setDataList] = useState();
   const handleOnDeleteMovie = async (dataId) => {

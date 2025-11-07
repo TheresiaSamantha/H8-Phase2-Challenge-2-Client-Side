@@ -1,5 +1,25 @@
 import ButtonTable from "../components/ButtonTable";
-export default function AdminCategory({ data }) {
+import { useEffect, useState } from "react";
+import { phase2Api } from "../helpers/http-client";
+import { Link } from "react-router";
+
+export default function AdminCategory() {
+  const [category, setCategory] = useState([]);
+  const fetchData = async function () {
+    try {
+      const response = await phase2Api.get(`/category/`);
+      setCategory(response.data);
+    } catch (err) {
+      console.log(err, "<<< err");
+      // alert
+    }
+  };
+  useEffect(() => {
+    fetchData();
+  }, [setCategory]);
+
+  console.log(category, "<< data luar categori");
+
   return (
     <>
       {/* Category Section */}
@@ -9,6 +29,12 @@ export default function AdminCategory({ data }) {
       >
         <div className="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
           <h1 className="display-2">Categories</h1>
+          <Link to={`/newCategory`}>
+            <button className="btn btn-primary rounded-pill" id="new-product">
+              <span className="icon material-symbols-outlined">add</span>
+              New Category
+            </button>
+          </Link>
         </div>
         <div className="row">
           <div className="col-12">
@@ -21,13 +47,19 @@ export default function AdminCategory({ data }) {
                 </tr>
               </thead>
               <tbody id="table-category">
-                {data.map((el, i) => {
+                {category.map((el, i) => {
                   return (
-                    <tr key={el}>
+                    <tr key={el.name + i}>
                       <td scope="row">{i + 1}</td>
-                      <td className="fw-bold">{el}</td>
+                      <td className="fw-bold">{el.name}</td>
                       <td>
-                        <ButtonTable />
+                        <span className="d-flex">
+                          <Link to={`/updateCategory/${i}`} className="ms-3">
+                            <span className="material-symbols-outlined text-danger">
+                              edit
+                            </span>
+                          </Link>
+                        </span>
                       </td>
                     </tr>
                   );

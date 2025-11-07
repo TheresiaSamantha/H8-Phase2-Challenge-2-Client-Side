@@ -1,4 +1,4 @@
-import { useState } from "react";
+// import { useState } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router";
 
@@ -40,77 +40,77 @@ function Layout() {
 
 function App() {
   //sample
-  const dataSample = {
-    data: [
-      {
-        name: "Tahu Isi",
-        description: "Tahu goreng berisi sayuran segar dan rempah pilihan.",
-        price: 12000,
-        imgUrl:
-          "https://img-global.cpcdn.com/recipes/43a80b6ba2efa0b6/640x640sq80/photo.webp",
-        category: "Pembuka",
-        email: "admin@mail.com",
-        authorName: "admin",
-      },
-      {
-        name: "Sate Ayam",
-        description: "Potongan daging ayam dibakar dengan bumbu kacang khas.",
-        price: 25000,
-        imgUrl: "https://assets.unileversolutions.com/v1/126151706.png",
-        category: "Hidangan Utama",
-        email: "admin@mail.com",
-        authorName: "admin",
-      },
-      {
-        name: "Nasi Goreng Spesial",
-        description: "Nasi goreng dengan telur, ayam, dan udang pilihan.",
-        price: 28000,
-        imgUrl:
-          "https://assets.unileversolutions.com/recipes-v3/258055-default.jpg?im=AspectCrop=(720,459);Resize=(720,459)",
-        category: "Hidangan Utama",
-        email: "admin@mail.com",
-        authorName: "admin",
-      },
-      {
-        name: "Kue Lapis",
-        description:
-          "Kue tradisional dengan lapisan warna-warni yang manis dan lembut.",
-        price: 10000,
-        imgUrl: "https://hypeabis.id/assets/content/202301081500550000004.jpg",
-        category: "Penutup",
-        email: "admin@mail.com",
-        authorName: "admin",
-      },
-      {
-        name: "Gado-Gado",
-        description: "Sayuran rebus dengan saus kacang gurih khas Indonesia.",
-        price: 22000,
-        imgUrl: "https://hypeabis.id/assets/content/202301081500550000004.jpg",
-        category: "Vegan",
-        email: "admin@mail.com",
-        authorName: "admin",
-      },
-      {
-        name: "Ikan Bakar Jimbaran",
-        description:
-          "Ikan laut segar dibakar dengan bumbu pedas manis khas Bali.",
-        price: 45000,
-        imgUrl:
-          "https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg",
-        category: "Makanan Laut",
-        email: "admin@mail.com",
-        authorName: "admin",
-      },
-    ],
+  // const dataSample = {
+  //   data: [
+  //     {
+  //       name: "Tahu Isi",
+  //       description: "Tahu goreng berisi sayuran segar dan rempah pilihan.",
+  //       price: 12000,
+  //       imgUrl:
+  //         "https://img-global.cpcdn.com/recipes/43a80b6ba2efa0b6/640x640sq80/photo.webp",
+  //       category: "Pembuka",
+  //       email: "admin@mail.com",
+  //       authorName: "admin",
+  //     },
+  //     {
+  //       name: "Sate Ayam",
+  //       description: "Potongan daging ayam dibakar dengan bumbu kacang khas.",
+  //       price: 25000,
+  //       imgUrl: "https://assets.unileversolutions.com/v1/126151706.png",
+  //       category: "Hidangan Utama",
+  //       email: "admin@mail.com",
+  //       authorName: "admin",
+  //     },
+  //     {
+  //       name: "Nasi Goreng Spesial",
+  //       description: "Nasi goreng dengan telur, ayam, dan udang pilihan.",
+  //       price: 28000,
+  //       imgUrl:
+  //         "https://assets.unileversolutions.com/recipes-v3/258055-default.jpg?im=AspectCrop=(720,459);Resize=(720,459)",
+  //       category: "Hidangan Utama",
+  //       email: "admin@mail.com",
+  //       authorName: "admin",
+  //     },
+  //     {
+  //       name: "Kue Lapis",
+  //       description:
+  //         "Kue tradisional dengan lapisan warna-warni yang manis dan lembut.",
+  //       price: 10000,
+  //       imgUrl: "https://hypeabis.id/assets/content/202301081500550000004.jpg",
+  //       category: "Penutup",
+  //       email: "admin@mail.com",
+  //       authorName: "admin",
+  //     },
+  //     {
+  //       name: "Gado-Gado",
+  //       description: "Sayuran rebus dengan saus kacang gurih khas Indonesia.",
+  //       price: 22000,
+  //       imgUrl: "https://hypeabis.id/assets/content/202301081500550000004.jpg",
+  //       category: "Vegan",
+  //       email: "admin@mail.com",
+  //       authorName: "admin",
+  //     },
+  //     {
+  //       name: "Ikan Bakar Jimbaran",
+  //       description:
+  //         "Ikan laut segar dibakar dengan bumbu pedas manis khas Bali.",
+  //       price: 45000,
+  //       imgUrl:
+  //         "https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg",
+  //       category: "Makanan Laut",
+  //       email: "admin@mail.com",
+  //       authorName: "admin",
+  //     },
+  //   ],
 
-    totalPages: 3,
-    currentPage: 1,
-    totalData: 21,
-    dataPerPage: 10,
-  };
+  //   totalPages: 3,
+  //   currentPage: 1,
+  //   totalData: 21,
+  //   dataPerPage: 10,
+  // };
   const category = ["Pembuka", "Hidangan Utama", "Penutup", "Minuman"];
 
-  const [cuisines, setCuisines] = useState(dataSample.data);
+  // const [cuisines, setCuisines] = useState(dataSample.data);
 
   return (
     <BrowserRouter>
@@ -132,10 +132,7 @@ function App() {
           <Route path="imgCuisines" element={<AdminProductImg />} />
           <Route path="category" element={<AdminCategory data={category} />} />
           <Route path="newCategory" element={<AdminCategoryNew />} />
-          <Route
-            path="updateCategory"
-            element={<AdminCategoryUpdate data={category[0]} />}
-          />
+          <Route path="updateCategory/:id" element={<AdminCategoryUpdate />} />
           <Route path="add-user" element={<Register />} />
           {/* End Home Admin Side */}
         </Route>
