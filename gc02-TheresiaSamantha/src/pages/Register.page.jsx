@@ -2,6 +2,8 @@ import { useState } from "react";
 import { phase2Api } from "../helpers/http-client";
 import { useNavigate } from "react-router";
 
+import Alert from "../helpers/Alert";
+
 export default function Register() {
   const navigate = useNavigate();
   const [userName, setUserName] = useState("");
@@ -23,7 +25,10 @@ export default function Register() {
 
       navigate("/login");
     } catch (error) {
-      console.log("🚀 ~ handleRegister ~ error:", error);
+      const dataErr = error.response.data.message;
+      console.log("🚀 ~ handleRegister ~ error:", dataErr);
+      // <Alert />;
+      Alert(dataErr);
     }
   };
 
