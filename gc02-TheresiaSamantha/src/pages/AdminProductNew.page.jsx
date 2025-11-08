@@ -2,32 +2,59 @@ import FormCuisine from "../components/FormCuisine";
 import { phase2Api } from "../helpers/http-client";
 import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
+import Alert from "../helpers/Alert";
 
 export default function AdminProductNew() {
   const navigate = useNavigate();
   const [category, setCategory] = useState([]);
 
-  const [name, setName] = useState([]);
-  // const [description, setDescription] = useState([]);
-  // const [price, setPrice] = useState([]);
-  // const [imgUrl, setimgUrl] = useState([]);
-  // const [CategoryId, setCategoryId] = useState([]);
+  const [name, setName] = useState("Menu baru");
+  const [description, setDescription] = useState("Isi menu");
+  const [price, setPrice] = useState("50000");
+  const [imgUrl, setimgUrl] = useState(
+    "https://blog.inivie.com/wp-content/uploads/2025/05/BABI-GULING-1024x683.jpg"
+  );
+  const [CategoryId, setCategoryId] = useState("");
+  const [AuthorId, setAuthorId] = useState("");
+
+  const token = localStorage.getItem("access_token");
+
   const handleOnCreate = async (e) => {
     e.preventDefault();
 
-    try {
-      // POST /movies
-      await phase2Api.post("category", {
-        name,
-      });
+    console.log(AuthorId, "<< mencoba akses token");
 
-      navigate("/category");
+    try {
+      await phase2Api.post(
+        "/cuisines/",
+        {
+          name,
+          description,
+          price: Number(price),
+          imgUrl,
+          CategoryId,
+          AuthorId,
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      navigate("/cuisines");
     } catch (error) {
       console.log("🚀 ~ handleOnCreate ~ error:", error);
+      Alert(error.response.data.message);
     }
   };
+
   const fetchData = async function () {
     try {
+      const base64Payload = token.split(".")[1]; // ambil bagian tengah (payload)
+      const payload = JSON.parse(atob(base64Payload));
+      setAuthorId(payload.id);
+
       const response = await phase2Api.get(`/category/`);
       setCategory(response.data);
     } catch (err) {
@@ -37,7 +64,8 @@ export default function AdminProductNew() {
   };
   useEffect(() => {
     fetchData();
-  }, [setCategory]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [setCategory, setAuthorId]);
   return (
     <section
       className="col-md-9 ms-sm-auto col-lg-10 px-md-4"
@@ -58,7 +86,8 @@ export default function AdminProductNew() {
                 className="form-control"
                 id="product-name"
                 placeholder="Enter product name"
-                autoComplete="off"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
               />
             </div>
             <div className="mb-3">
@@ -68,7 +97,8 @@ export default function AdminProductNew() {
               <select
                 id="product-category"
                 className="form-select"
-                defaultValue=""
+                value={CategoryId}
+                onChange={(e) => setCategoryId(e.target.value)}
               >
                 <option value="" disabled hidden>
                   -- Pilih kategori --
@@ -93,7 +123,8 @@ export default function AdminProductNew() {
                 id="product-desc"
                 placeholder="Enter product description"
                 autoComplete="off"
-                // required=""
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
               />
             </div>
             <div className="mb-3">
@@ -107,7 +138,8 @@ export default function AdminProductNew() {
                 id="product-price"
                 placeholder="Enter product price"
                 autoComplete="off"
-                // required=""
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
               />
             </div>
             <div className="mb-3">
@@ -118,6 +150,8 @@ export default function AdminProductNew() {
                 id="product-image"
                 placeholder="Enter product image url"
                 autoComplete="off"
+                value={imgUrl}
+                onChange={(e) => setimgUrl(e.target.value)}
               />
             </div>
             <div className="row mt-5 mb-3">

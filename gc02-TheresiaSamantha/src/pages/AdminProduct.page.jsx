@@ -13,35 +13,40 @@ export default function AdmineProduct() {
   // const [author, setAuthor] = useState();
 
   const handleOnDelete = async (dataId) => {
-    await phase2Api.delete("/cuisines/" + dataId);
-    setCuisines(cuisines.filter((el) => el.id !== dataId));
+    try {
+      await phase2Api.delete("/cuisines/" + dataId);
+      setCuisines(cuisines.filter((el) => el.id !== dataId));
+    } catch (err) {
+      Alert(err.response.data.message);
+    }
   };
 
-  useEffect(() => {
-    const fetchData = async function () {
-      try {
-        const response = await phase2Api.get(`/cuisines/`, {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("access_token")}`,
-          },
-        });
-        console.log(response, "<< r");
-        setCuisines(response.data);
-        // setDataPagin(() => {
-        //   const data = response.data;
-        //   delete data.data;
-        //   return data;
-        // });
-      } catch (err) {
-        console.log(err, "<<< err");
-        Alert(err.response.data.message);
-        // alert
-      }
-    };
-    console.log(cuisines[0], "<== Data diluar");
+  const fetchData = async function () {
+    try {
+      const response = await phase2Api.get(`/cuisines/`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
+      console.log(response, "<< r");
+      setCuisines(response.data);
+      // setDataPagin(() => {
+      //   const data = response.data;
+      //   delete data.data;
+      //   return data;
+      // });
+    } catch (err) {
+      console.log(err, "<<< err");
+      Alert(err.response.data.message);
+      // alert
+    }
+  };
+  console.log(cuisines[0], "<== Data diluar");
 
+  useEffect(() => {
     fetchData();
-  }, [cuisines, setCuisines]);
+  }, []);
+
   if (!cuisines) {
     return <Preloader />;
   }
