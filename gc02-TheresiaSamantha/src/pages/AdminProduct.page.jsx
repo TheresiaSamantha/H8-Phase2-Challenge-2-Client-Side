@@ -126,7 +126,7 @@ export default function AdmineProduct() {
                               edit
                             </span>
                           </a>
-                          <Link to={`${el.id}`} className="ms-3">
+                          <Link to={`${el.id}/imgCuisines`} className="ms-3">
                             <span className="icon material-symbols-outlined text-danger">
                               image
                             </span>

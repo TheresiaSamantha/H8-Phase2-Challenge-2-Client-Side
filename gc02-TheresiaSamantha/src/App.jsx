@@ -146,7 +146,10 @@ function App() {
           <Route path="cuisines" element={<AdminProduct />} />
           <Route path="cuisines/:id" element={<AdminDetail />} />
           <Route path="addCuisines" element={<AdminProductNew />} />
-          <Route path="imgCuisines" element={<AdminProductImg />} />
+          <Route
+            path="cuisines/:id/imgCuisines"
+            element={<AdminProductImg />}
+          />
           <Route path="category" element={<AdminCategory />} />
           <Route path="newCategory" element={<AdminCategoryNew />} />
           <Route path="add-user" element={<Register />} />

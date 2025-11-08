@@ -3,6 +3,7 @@ import { phase2Api } from "../helpers/http-client";
 // import PropTypes from "prop-types";
 import { useNavigate } from "react-router";
 import Alert from "../helpers/Alert";
+import ButtonCancel from "../components/ButtonCancel";
 
 export default function AdminCategoryNew() {
   const navigate = useNavigate();
@@ -50,14 +51,7 @@ export default function AdminCategoryNew() {
                 />
               </div>
               <div className="row mt-5 mb-3">
-                <div className="col-6">
-                  <a
-                    className="btn btn-lg btn-light rounded-pill w-100 p-2"
-                    onClick={() => navigate("/category")}
-                  >
-                    Cancel
-                  </a>
-                </div>
+                <ButtonCancel />
                 <div className="col-6">
                   <button
                     className="btn btn-lg btn-primary rounded-pill w-100 p-2"
