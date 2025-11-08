@@ -415,11 +415,11 @@ _Response (500 - Internal Server Error)_
 
 &nbsp;
 
-## 9. PUT /category/:id
+## 9. POST cuisines/:id/imgCuisines
 
 Description:
 
-- Memngubah category berdasarkan id
+- Mengupload gambar
 
 Request:
 
@@ -443,7 +443,7 @@ Request:
 
 ```json
 {
-  "name": "name"
+  "imgUrl": "imgUrl"
 }
 ```
 
@@ -452,14 +452,6 @@ _Response (200 - OK)_
 ```json
 {
   "message": "Category Update"
-}
-```
-
-_Response (400 - Bad Request)_
-
-```json
-{
-  "message": ["Name is required!"]
 }
 ```
 

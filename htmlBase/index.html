@@ -68,7 +68,7 @@
     </header>
     <!-- End Navbar -->
 
-    <section class="container" id="HeadImage">
+    <section class="container-fluid" id="HeadImage">
       <div class="row">
         <!-- Header -->
         <header
@@ -82,7 +82,7 @@
             width="1600"
             height="800"
           />
-          <div class="w3-display-bottomleft w3-padding-large w3-opacity">
+          <div class="w3-display-bottomright w3-padding-large w3-opacity">
             <h1 class="w3-xxlarge">Cozy Dish</h1>
           </div>
         </header>
@@ -120,113 +120,95 @@
         <hr />
         <!-- Menu -->
         <div class="col-12 col-lg-8 offset-lg-3 my-5">
-          <!-- Search Menu -->
-          <div class="input-group mb-3">
-            <input type="text" class="form-control" placeholder="Search" />
-            <div class="input-group-append">
-              <button class="btn btn-outline-secondary" type="button">
-                Search
-              </button>
+          <!-- Head Menu -->
+          <form action="">
+            <!-- Search Menu -->
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" placeholder="Search" />
+              <div class="input-group-append">
+                <button class="btn btn-outline-secondary" type="button">
+                  Search
+                </button>
+              </div>
             </div>
-          </div>
-          <!-- End Search Menu -->
-          <!-- Filter dan sort Menu -->
-          <div class="form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="inlineRadioOptions"
-              id="inlineRadio1"
-              value="option1"
-            />
-            <label class="form-check-label" for="inlineRadio1">filter</label>
-          </div>
-          <div class="form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="inlineRadioOptions"
-              id="inlineRadio2"
-              value="option2"
-            />
-            <label class="form-check-label" for="inlineRadio2">Sort Asc</label>
-          </div>
-          <div class="form-check form-check-inline">
-            <input
-              class="form-check-input"
-              type="radio"
-              name="inlineRadioOptions"
-              id="inlineRadio2"
-              value="option2"
-            />
-            <label class="form-check-label" for="inlineRadio2">Sort Desc</label>
-          </div>
-          <!-- End Filter dan sort Menu -->
+            <!-- End Search Menu -->
+            <!-- Filter Menu -->
+            <select class="form-select" aria-label="Default select example">
+              <option selected>filter category</option>
+              <option value="1">One</option>
+              <option value="2">Two</option>
+              <option value="3">Three</option>
+            </select>
+            <!-- End Filter Menu -->
+            <br />
+            <!-- Sort Menu -->
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="inlineRadioOptions"
+                id="inlineRadio2"
+                value="option2"
+              />
+              <label class="form-check-label" for="inlineRadio2"
+                >Sort Asc</label
+              >
+            </div>
+            <div class="form-check form-check-inline">
+              <input
+                class="form-check-input"
+                type="radio"
+                name="inlineRadioOptions"
+                id="inlineRadio2"
+                value="option2"
+              />
+              <label class="form-check-label" for="inlineRadio2"
+                >Sort Desc</label
+              >
+            </div>
+            <!-- End Sort Menu -->
+          </form>
+          <!-- End Head Menu -->
           <div class="row">
             <!-- List Menu -->
-            <div class="w3-col l6 w3-padding-large">
+            <div class="w3-col w3-padding-large">
               <h1 class="w3-center">Our Menu</h1>
               <br />
-              <h4>Tahu Isi</h4>
-              <p class="w3-text-grey">
-                Tahu goreng berisi sayuran segar dan rempah pilihan.
-              </p>
+              <div class="row">
+                <div class="d-flex col-sm-6">
+                  <div class="card">
+                    <img
+                      class="card-img-top"
+                      src="https://img-global.cpcdn.com/recipes/43a80b6ba2efa0b6/640x640sq80/photo.webp"
+                      alt="Card image cap"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Tahu Isi</h5>
+                      <p class="card-text">
+                        Tahu goreng berisi sayuran segar dan rempah pilihan.
+                      </p>
+                      <a href="#" class="btn btn-primary">Detail</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex col-sm-6">
+                  <div class="card">
+                    <img
+                      class="card-img-top"
+                      src="https://assets.unileversolutions.com/v1/126151706.png"
+                      alt="Card image cap"
+                    />
+                    <div class="card-body">
+                      <h5 class="card-title">Sate Ayam</h5>
+                      <p class="card-text">
+                        Potongan daging ayam dibakar dengan bumbu kacang khas.
+                      </p>
+                      <a href="#" class="btn btn-primary">Detail</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <br />
-
-              <h4>Sate Ayam</h4>
-              <p class="w3-text-grey">
-                Potongan daging ayam dibakar dengan bumbu kacang khas.
-              </p>
-              <br />
-
-              <h4>Nasi Goreng Spesial</h4>
-              <p class="w3-text-grey">
-                Nasi goreng dengan telur, ayam, dan udang pilihan.
-              </p>
-              <br />
-
-              <h4>Es Campur</h4>
-              <p class="w3-text-grey">
-                Minuman manis berisi buah segar, cincau, dan sirup.
-              </p>
-              <br />
-
-              <h4>Kue Lapis</h4>
-              <p class="w3-text-grey">
-                Kue tradisional dengan lapisan warna-warni yang manis dan
-                lembut.
-              </p>
-              <br />
-
-              <h4>Tahu Isi</h4>
-              <p class="w3-text-grey">
-                Tahu goreng berisi sayuran segar dan rempah pilihan.
-              </p>
-              <br />
-
-              <h4>Sate Ayam</h4>
-              <p class="w3-text-grey">
-                Potongan daging ayam dibakar dengan bumbu kacang khas.
-              </p>
-              <br />
-
-              <h4>Nasi Goreng Spesial</h4>
-              <p class="w3-text-grey">
-                Nasi goreng dengan telur, ayam, dan udang pilihan.
-              </p>
-              <br />
-
-              <h4>Es Campur</h4>
-              <p class="w3-text-grey">
-                Minuman manis berisi buah segar, cincau, dan sirup.
-              </p>
-              <br />
-
-              <h4>Kue Lapis</h4>
-              <p class="w3-text-grey">
-                Kue tradisional dengan lapisan warna-warni yang manis dan
-                lembut.
-              </p>
               <!-- Paging-->
               <div>
                 <ul class="pagination">
@@ -249,15 +231,6 @@
               </div>
               <!-- End Paging-->
             </div>
-
-            <div class="w3-col l6 w3-padding-large">
-              <img
-                src="https://www.w3schools.com/w3images/tablesetting.jpg"
-                class="w3-round w3-image w3-opacity-min"
-                alt="Menu"
-                style="width: 100%"
-              />
-            </div>
           </div>
           <!-- End List Menu -->
         </div>
@@ -269,7 +242,6 @@
               <img
                 src="https://theasiacollective.com/wp-content/uploads/2022/10/IMG_7886.jpg"
                 width="350px"
-                alt="sofa"
               />
             </div>
             <div class="col-12 col-md-6 p-5 text-left">
