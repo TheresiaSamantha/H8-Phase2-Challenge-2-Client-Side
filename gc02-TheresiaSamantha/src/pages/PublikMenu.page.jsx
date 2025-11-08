@@ -33,13 +33,13 @@ export default function PublikMenu() {
         params: {
           search: search || undefined,
           filter: selectedCategory || undefined,
-          // sort,
+          sort,
           "page[number]": page,
         },
       });
       setCuisines(data.data);
       delete data.data;
-      console.log("🚀 ~ fetchCuisines ~ data:", page);
+      console.log("🚀 ~ fetchCuisines ~ data:", page, "dan sort ", sort);
       setMeta(data);
     } catch (err) {
       console.log("🚀 ~ fetchCuisines ~ err:", err);
@@ -129,8 +129,8 @@ export default function PublikMenu() {
               className="form-select"
               aria-label="Default select example"
             >
-              <option value="DESC">Highest Rating</option>
-              <option value="ASC">Lowest Rating</option>
+              <option value="DESC">Terbaru</option>
+              <option value="ASC">Terlama</option>
             </select>
           </div>
           {/* End Sort Menu */}
@@ -158,19 +158,15 @@ export default function PublikMenu() {
                   .slice(0, 5)
                   .map((_, i) => (
                     <li
-                      key={i}
+                      key={i + "page"}
                       className={`page-item ${i + 1 === page ? "active" : ""}`}
                     >
-                      <Link
-                        to={`/pub/cuisines?page[number]=${i + 1}`} // ✅ tampilkan URL seperti di server
+                      <button
                         className="page-link"
-                        onClick={(e) => {
-                          e.preventDefault(); // supaya tidak reload
-                          setPage(i + 1); // ganti halaman
-                        }}
+                        onClick={() => setPage(i + 1)}
                       >
                         {i + 1}
-                      </Link>
+                      </button>
                     </li>
                   ))}
               </ul>
