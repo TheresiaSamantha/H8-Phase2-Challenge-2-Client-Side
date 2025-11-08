@@ -16,6 +16,7 @@ import Login from "./pages/Login.page";
 // Admin
 import AdminProduct from "./pages/AdminProduct.page";
 import AdminProductNew from "./pages/AdminProductNew.page";
+import AdminProductUpdate from "./pages/AdminProductUpdate.page";
 import AdminDetail from "./pages/AdminDetail.page";
 import AdminProductImg from "./pages/AdminProductImg.page";
 import AdminCategory from "./pages/AdminCategory.page";
@@ -144,8 +145,9 @@ function App() {
         <Route path="/" element={<Layout />}>
           {/* Home Admin Side */}
           <Route path="cuisines" element={<AdminProduct />} />
-          <Route path="cuisines/:id" element={<AdminDetail />} />
           <Route path="addCuisines" element={<AdminProductNew />} />
+          <Route path="cuisines/:id/detail" element={<AdminDetail />} />
+          <Route path="cuisines/:id/update" element={<AdminProductUpdate />} />
           <Route
             path="cuisines/:id/imgCuisines"
             element={<AdminProductImg />}

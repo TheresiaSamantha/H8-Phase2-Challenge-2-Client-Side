@@ -92,11 +92,11 @@ export default function AdmineProduct() {
                       <td scope="row">#{i + 1}</td>
 
                       <td className="fw-bold">
-                        <Link to={`${el.id}`}>{el.name}</Link>
+                        <Link to={`${el.id}/detail`}>{el.name}</Link>
                       </td>
 
                       <td>
-                        <Link to={`${el.id}`}>
+                        <Link to={`${el.id}/detail`}>
                           <img src={el.imgUrl} className="img-fluid" />
                         </Link>
                       </td>
@@ -116,16 +116,11 @@ export default function AdmineProduct() {
                               delete
                             </span>
                           </a>
-                          <a className="ms-3">
-                            <span
-                              onClick={() => {
-                                console.log(el.id, "di button");
-                              }}
-                              className="material-symbols-outlined text-danger"
-                            >
+                          <Link to={`${el.id}/update`} className="ms-3">
+                            <span className="material-symbols-outlined text-danger">
                               edit
                             </span>
-                          </a>
+                          </Link>
                           <Link to={`${el.id}/imgCuisines`} className="ms-3">
                             <span className="icon material-symbols-outlined text-danger">
                               image

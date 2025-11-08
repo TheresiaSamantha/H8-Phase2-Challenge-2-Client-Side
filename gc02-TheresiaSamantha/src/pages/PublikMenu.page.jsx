@@ -7,9 +7,23 @@ import CardMenu from "../components/CardMenu";
 import Preloader from "../components/Preloader";
 
 export default function PublikMenu() {
+  // state for handling pagination, filter, search, and sort
+  // const [search, setSearch] = useState("");
+  // const [sort, setSort] = useState("ASC");
+  const [page, setPage] = useState(1);
+  // const [selectedGenre, setSelectedGenre] = useState("");
+
+  // data diambil
   const [cuisines, setCuisines] = useState([]);
   const [category, setCategory] = useState([]);
-  const [dataPagin, setDataPagin] = useState();
+  // const [meta, setMeta] = useState({
+  //   page: 1,
+  //   limit: 10,
+  //   total: 195,
+  //   totalPages: 20,
+  //   hasNext: true,
+  //   hasPrev: false,
+  // });
 
   async function fetchData() {
     try {
@@ -18,11 +32,6 @@ export default function PublikMenu() {
       console.log(response.data, "<< r");
       setCuisines(response.data.data);
       setCategory(getCategory.data);
-      setDataPagin(() => {
-        const data = response.data;
-        delete data.data;
-        return data;
-      });
     } catch (err) {
       console.log(err, "<<< err");
       // alert
@@ -113,7 +122,7 @@ export default function PublikMenu() {
             </div>
 
             {/* Paging*/}
-            <Paging data={dataPagin} />
+            <Paging data={page} />
             {/* End Paging*/}
           </div>
         </div>
