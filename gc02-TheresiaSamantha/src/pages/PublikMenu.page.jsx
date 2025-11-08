@@ -34,7 +34,7 @@ export default function PublikMenu() {
           search: search || undefined,
           filter: selectedCategory || undefined,
           sort,
-          "page[number]": page,
+          page,
         },
       });
       setCuisines(data.data);

@@ -7,8 +7,8 @@ import Alert from "../helpers/Alert";
 
 export default function Login() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("budi.santoso@example.com");
-  const [password, setPassword] = useState("budi123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleLogin = async (e) => {
     e.preventDefault();
