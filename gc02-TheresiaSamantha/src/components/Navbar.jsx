@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 export default function Navbar() {
   return (
     <>
@@ -5,7 +6,10 @@ export default function Navbar() {
         className="navbar sticky-top bg-white flex-md-nowrap p-0 shadow"
         id="navbar"
       >
-        <a className="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6">
+        <Link
+          to={"/"}
+          className="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6"
+        >
           <img
             src="Cozy_Dish_Logo.png"
             width={80}
@@ -13,7 +17,11 @@ export default function Navbar() {
             alt="Cozy_Dish"
           />
           Cozy Dish
-        </a>
+        </Link>
+        <div className="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6">
+          <Link to={"/pub/cuisines"}>Menu</Link>
+        </div>
+
         <button
           className="navbar-toggler position-absolute d-md-none collapsed"
           type="button"

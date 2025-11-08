@@ -14,7 +14,11 @@ export default function AdmineProduct() {
 
   const handleOnDelete = async (dataId) => {
     try {
-      await phase2Api.delete("/cuisines/" + dataId);
+      await phase2Api.delete(`/cuisines/${dataId}`, {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+        },
+      });
       setCuisines(cuisines.filter((el) => el.id !== dataId));
     } catch (err) {
       Alert(err.response.data.message);

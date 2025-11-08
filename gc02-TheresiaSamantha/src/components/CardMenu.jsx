@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 export default function CardMenu({ data }) {
-  console.log(data, "<== data di card data");
+  // console.log(data, "<== data di card data");
 
   return (
     <div className="d-flex col-sm-6 pt-4" key={data.name}>
