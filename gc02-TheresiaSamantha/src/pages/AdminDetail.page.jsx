@@ -13,12 +13,12 @@ export default function AdminDetail() {
   useEffect(() => {
     const fetchById = async () => {
       try {
-        const { data } = await phase2Api.get(`/cuisines/${id}`);
-        const dataCat = await phase2Api.get(`/category`, {
+        const { data } = await phase2Api.get(`/cuisines/${id}`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("access_token")}`,
           },
         });
+        const dataCat = await phase2Api.get(`/category`);
         let test = dataCat.data.find((el) => {
           return (el.id = id);
         });

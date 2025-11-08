@@ -3,6 +3,7 @@ import { phase2Api } from "../helpers/http-client";
 import { useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import Alert from "../helpers/Alert";
+import ButtonCancel from "../components/ButtonCancel";
 
 export default function AdminProductNew() {
   const navigate = useNavigate();
@@ -155,14 +156,7 @@ export default function AdminProductNew() {
               />
             </div>
             <div className="row mt-5 mb-3">
-              <div className="col-6">
-                <a
-                  className="btn btn-lg btn-light rounded-pill w-100 p-2"
-                  onClick={() => navigate("/cuisines")}
-                >
-                  Cancel
-                </a>
-              </div>
+              <ButtonCancel />
               <div className="col-6">
                 <button
                   className="btn btn-lg btn-primary rounded-pill w-100 p-2"

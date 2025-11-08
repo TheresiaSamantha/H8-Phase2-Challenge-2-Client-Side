@@ -1,4 +1,4 @@
-import ButtonTable from "../components/ButtonTable";
+import ButtonTable from "../components/ButtonCancel";
 import Paging from "../components/Paging";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";

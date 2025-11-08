@@ -1,4 +1,4 @@
-import ButtonTable from "../components/ButtonTable";
+import ButtonTable from "../components/ButtonCancel";
 import { useEffect, useState } from "react";
 import { phase2Api } from "../helpers/http-client";
 import { Link } from "react-router";

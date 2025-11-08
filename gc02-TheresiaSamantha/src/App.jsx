@@ -27,9 +27,9 @@ function LayoutBefore() {
     <>
       <Preloader />
       <Navbar />
+      <SideBar />
       <section className="container-fluid" id="all-home-section">
         <div className="row">
-          <SideBar />
           <Outlet />
         </div>
       </section>
